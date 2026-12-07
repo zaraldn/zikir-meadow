@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zikir Meadow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Pixelify+Sans:wght@400;600&family=Nunito:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gentle, calm, devotional; a quiet garden, never a slot machine.
+   IDEA: a prayer-bead counter that behaves like a pixel-art garden plot; every 100 dhikr a flower opens.
+   PICTURE: the meadow itself, full height, tap anywhere in it; seed in a soil patch grows as you count.
+   COLOUR and TYPE: sky and meadow fields that change with the season, deep moss panel, each dhikr its own flower colour; Pixelify Sans + Amiri.
+   LAYOUT: phone-first column: goal + dhikr chips, meadow (tap target), fixed-height counter panel with tasbih beads, progress and next milestone. */
+:root{color-scheme:light dark;--bg:light-dark(#9ed8f5,#141a38);--ink:light-dark(#173020,#eaf3e4);--panel:light-dark(#1f4a2e,#13261b);--panel2:light-dark(#2a5c3a,#1c3626);--soft:#cfe6c4;--acc:#ffd54a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;justify-content:center}
+.app{width:100%;max-width:540px;height:100dvh;display:flex;flex-direction:column;background:var(--panel)}
+header{background:var(--panel);color:#eef6e8;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;flex-direction:column;gap:8px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font:600 22px/1.05 "Pixelify Sans",monospace;margin:0;letter-spacing:.5px}
+.goal{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font:400 14px/1.1 "Pixelify Sans",monospace;color:var(--soft);background:none;border:0;padding:4px 0;cursor:pointer}
+.goal .gb{width:120px;height:6px;background:#0b1f12;box-shadow:0 0 0 1px #3d6e4b}
+.goal .gb b{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;border:2px solid #3d6e4b;background:var(--panel2);color:#eef6e8;font:500 15px "Pixelify Sans",monospace;border-radius:4px;cursor:pointer;white-space:nowrap}
+.chip i{width:12px;height:12px;display:block;box-shadow:0 0 0 2px #0003}
+.chip[aria-pressed=true]{border-color:var(--acc);background:#33704a}
+.stage{flex:1;position:relative;min-height:190px;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;overflow:hidden}
+.stage:focus-visible{box-shadow:inset 0 0 0 3px var(--acc)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.hint{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);font:600 15px "Pixelify Sans",monospace;color:#fff;background:#0007;padding:6px 12px;border-radius:4px;pointer-events:none;white-space:nowrap;transition:opacity .6s}
+.toast{position:absolute;left:12px;right:12px;top:12px;margin:auto;max-width:400px;background:#fffbea;color:#3a2d06;border:3px solid #3a2d06;box-shadow:4px 4px 0 #0005;padding:10px 14px;font:600 16px/1.3 "Pixelify Sans",monospace;text-align:center;opacity:0;transform:translateY(-12px);transition:.35s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.toast small{display:block;font:500 14px Nunito,sans-serif;margin-top:2px}
+.panel{background:var(--panel);color:#eef6e8;padding:10px 16px calc(12px + env(safe-area-inset-bottom));display:grid;gap:9px}
+.dz{display:flex;align-items:center;justify-content:space-between;gap:12px;height:116px}
+.dt{flex:1;height:100%;display:flex;flex-direction:column;justify-content:center;gap:1px;overflow:hidden;--k:1}
+.ar{font:700 calc(var(--a,28px)*var(--k))/1.75 Amiri,serif;direction:rtl;text-align:right}
+.ar:empty{display:none}
+.dz.long .ar{--a:22px}
+.rumi{font:700 max(12px,calc(15px*var(--k)))/1.3 Nunito,sans-serif;color:#eef6e8}
+.tr{font:500 max(12px,calc(13px*var(--k)))/1.3 Nunito,sans-serif;color:var(--soft);font-style:italic}
+.tr:empty{display:none}
+.rumi,.tr{text-align:left}
+.count{flex:none;font:600 clamp(38px,11vw,50px)/1 "Pixelify Sans",monospace;text-align:right;white-space:nowrap;min-width:1.8em;transition:transform .08s}
+.count span{display:inline-block;text-align:center;width:.6em}
+.count span.cm{width:.28em}
+.count.bump{transform:scale(1.08)}
+.tas{display:grid;gap:6px;background:#0b1f1288;border:2px solid #3d6e4b;padding:8px 10px;border-radius:4px}
+.tas[hidden]{display:none}
+.tl{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 15px "Pixelify Sans",monospace}
+.tl button{min-height:32px;padding:0 10px;background:none;border:1px solid #3d6e4b;color:var(--soft);font:500 13px Nunito,sans-serif;border-radius:4px;cursor:pointer}
+.beads{display:flex;gap:2px}
+.beads i{flex:1;height:9px;background:#21402c;border-radius:2px}
+.beads i.on{background:var(--acc)}
+.bar{height:14px;background:#0b1f12;border:2px solid #0b1f12;box-shadow:0 0 0 2px #3d6e4b}
+.bar b{display:block;height:100%;width:0;transition:width .15s}
+.meta{display:flex;justify-content:space-between;gap:10px;font:500 14px Nunito,sans-serif;color:var(--soft)}
+.meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta span:last-child{flex:none}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+button.b{min-height:44px;background:var(--panel2);color:#eef6e8;border:2px solid #3d6e4b;border-radius:4px;font:500 15px "Pixelify Sans",monospace;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.b:active{transform:translateY(1px)}
+.dlg{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.dlg.on{display:flex}
+.card{background:#fffbea;color:#2a2208;border:3px solid #2a2208;box-shadow:6px 6px 0 #0006;width:100%;max-width:440px;max-height:88dvh;overflow:auto;padding:18px}
+.card h2{font:600 24px/1.1 "Pixelify Sans",monospace;margin:0 0 10px}
+.card h3{font:600 16px "Pixelify Sans",monospace;margin:18px 0 6px}
+.card p{margin:6px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed #2a220833}
+.row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lock{opacity:.45}
+.card .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.card button{min-height:44px;padding:0 14px;border:2px solid #2a2208;background:#fff;color:#2a2208;font:600 15px "Pixelify Sans",monospace;border-radius:4px;cursor:pointer}
+.card button.warn{background:#c8402f;color:#fff}
+.card button[aria-pressed=true]{background:#2a2208;color:#fffbea}
+.card button.sm{min-height:36px;padding:0 10px;font-size:13px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.gin{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.card input[type=number],.card input[type=text]{min-height:44px;font:500 16px Nunito,sans-serif;padding:0 10px;border:2px solid #2a2208;border-radius:4px;background:#fff;color:#2a2208;width:100%}
+.gin input[type=number]{width:110px;font-family:"Pixelify Sans",monospace}
+.sh label{display:flex;align-items:center;gap:10px;flex:1;min-height:40px;cursor:pointer}
+.sh input{width:22px;height:22px;accent-color:#2a5c3a;flex:none}
+.sh i{width:12px;height:12px;flex:none;box-shadow:0 0 0 1px #0004}
+.cf{display:grid;gap:8px}
+.cf label{font:600 14px Nunito,sans-serif;display:grid;gap:3px}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{width:40px;min-height:40px;padding:0;border-radius:4px}
+.sw button[aria-pressed=true]{outline:3px solid #2a2208;outline-offset:2px}
+.err{color:#b3261e;font-size:14px;min-height:1em;margin:0}
+.note{font-size:13px;color:#6b5a2a}
+@media (prefers-reduced-motion:reduce){.count,.toast,.bar b,.goal .gb b{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="top"><h1>Zikir Meadow</h1><button class="goal" id="goalBtn" aria-label="Daily goal, open settings"><span id="today">0 / 100 today</span><span class="gb"><b id="gbar"></b></span></button></div>
+    <div class="chips" id="chips" role="group" aria-label="Choose dhikr"></div>
+  </header>
+  <div class="stage" id="stage" tabindex="0" role="button" aria-label="Tap to count one dhikr">
+    <canvas id="cv"></canvas>
+    <div class="hint" id="hint">Tap the meadow to count</div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <section class="panel">
+    <div class="dz" id="dz">
+      <div class="dt" id="dt"><div class="ar" id="ar"></div><div class="rumi" id="rumi"></div><div class="tr" id="tr"></div></div>
+      <div class="count" id="count" aria-live="off">0</div>
+    </div>
+    <div class="tas" id="tas" hidden>
+      <div class="tl"><span id="tlab"></span><button id="trs">Restart</button></div>
+      <div class="beads" id="beads" aria-hidden="true"></div>
+    </div>
+    <div class="bar" aria-hidden="true"><b id="bar"></b></div>
+    <div class="meta"><span id="nextF"></span><span id="nextM"></span></div>
+    <div class="btns">
+      <button class="b" id="undo">Undo</button>
+      <button class="b" id="garden">Garden</button>
+      <button class="b" id="set">Settings</button>
+    </div>
+  </section>
+</div>
+<div class="dlg" id="gdlg" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="card"><h2 id="gt">Your garden</h2><div id="gbody"></div><div class="acts"><button data-close>Close</button></div></div></div>
+<div class="dlg" id="sdlg" role="dialog" aria-modal="true" aria-labelledby="stt"><div class="card"><h2 id="stt">Settings</h2>
+  <h3>Daily goal</h3>
+  <div class="gin"><input id="gin" type="number" inputmode="numeric" min="1" max="100000" aria-label="Daily goal"><span>a day</span></div>
+  <div class="seg" id="gpre" style="margin-top:6px"><button data-g="33">33</button><button data-g="100">100</button><button data-g="300">300</button><button data-g="1000">1,000</button></div>
+  <h3>Zikir at the top</h3>
+  <p class="note">Tick your favourites to keep the top row short. Hidden zikir keep their counts and flowers.</p>
+  <div class="sh" id="shows"></div>
+  <h3>Add your own zikir</h3>
+  <form class="cf" id="cform" novalidate>
+    <label>Rumi (required)<input type="text" id="cfEn" maxlength="70" placeholder="e.g. Ya Hayyu Ya Qayyum" autocomplete="off"></label>
+    <label>Arabic (optional)<input type="text" id="cfAr" maxlength="70" dir="rtl" autocomplete="off"></label>
+    <label>Translation (optional)<input type="text" id="cfM" maxlength="100" autocomplete="off"></label>
+    <div><div style="font:600 14px Nunito,sans-serif;margin-bottom:4px">Flower colour</div><div class="sw" id="cfCol"></div></div>
+    <p class="err" id="cfErr" role="alert"></p>
+    <div class="seg"><button type="submit">Add zikir</button></div>
+  </form>
+  <h3>Tasbih counter</h3>
+  <div class="seg" id="tmode"><button data-t="0">Off</button><button data-t="1">Sets of 33</button><button data-t="2">After prayer</button></div>
+  <p class="note">After prayer runs 33 Subhanallah, 33 Alhamdulillah, then 34 Allahu Akbar, moving on by itself.</p>
+  <h3>Season</h3>
+  <div class="seg" id="seas"><button data-s="spring">Spring</button><button data-s="summer">Summer</button><button data-s="autumn">Autumn</button><button data-s="winter">Winter</button></div>
+  <h3>Sound</h3>
+  <div class="seg"><button id="snd"></button></div>
+  <h3>Start over</h3>
+  <div class="seg"><button class="warn" id="rst">Reset meadow…</button></div>
+  <div class="acts"><button data-close>Done</button></div>
+</div></div>
+<div class="dlg" id="rdlg" role="dialog" aria-modal="true" aria-labelledby="rt"><div class="card"><h2 id="rt">Start a new meadow?</h2><p>This clears every count, flower, streak and milestone on this device. Your own zikir stay in the list. It can't be undone.</p><div class="acts"><button data-close>Keep my garden</button><button class="warn" id="ryes">Clear everything</button></div></div></div>
+<div class="dlg" id="ddlg" role="dialog" aria-modal="true" aria-labelledby="dtt"><div class="card"><h2 id="dtt">Remove this zikir?</h2><p id="dmsg"></p><div class="acts"><button data-close>Keep it</button><button class="warn" id="dyes">Remove</button></div></div></div>
+<script>
+{
+const STEM=['..g..','.lg..','..gl.','..g..'];
+const D=[
+ {ar:'سُبْحَانَ ٱللَّٰهِ',en:'Subhanallah',m:'Glory be to Allah',fl:'Daisy',dot:'#fbfbf5',pal:{p:'#fbfbf5',c:'#f2b937',d:'#d8d8cc'},sh:['p.p.p','.ppp.','ppcpp','.ppp.','p.p.p']},
+ {ar:'ٱلْحَمْدُ لِلَّٰهِ',en:'Alhamdulillah',m:'All praise is for Allah',fl:'Sunflower',dot:'#ffcf3a',pal:{p:'#ffcf3a',c:'#7a4a1e',d:'#e8a92a'},sh:['..ppp..','.ppppp.','ppcccpp','ppcccpp','.ppppp.','..ddd..']},
+ {ar:'ٱللَّٰهُ أَكْبَرُ',en:'Allahu Akbar',m:'Allah is the Greatest',fl:'Tulip',dot:'#ee4655',pal:{p:'#ee4655',c:'#ff8a8f',d:'#b92d3e'},sh:['p.p.p','pcppp','ppppp','.ddd.']},
+ {ar:'أَسْتَغْفِرُ ٱللَّٰهَ',en:'Astaghfirullah',m:'I seek forgiveness from Allah',fl:'Bluebell',dot:'#5aa2ff',pal:{p:'#5aa2ff',c:'#cfe4ff',d:'#3a73d0'},sh:['.ppp.','pcppp','ppppp','d.d.d']},
+ {ar:'لَا إِلَٰهَ إِلَّا ٱللَّٰهُ',en:'La ilaha illallah',m:'There is no god but Allah',fl:'Violet',dot:'#b07cff',pal:{p:'#b07cff',c:'#ffe36e',d:'#7f52c9'},sh:['.p.p.','ppppp','ppcpp','ddddd','.d.d.']},
+ {ar:'لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ ٱلظَّالِمِينَ',en:'La ilaha illa anta subhanaka inni kuntu minaz-zalimin',sn:'Dua of Yunus',m:'There is no god but You, glory be to You; I have been among the wrongdoers',fl:'Lotus',dot:'#ff9ec7',pal:{p:'#ff9ec7',c:'#ffe36e',d:'#e86a9e'},sh:['..p..','p.p.p','ppcpp','.ddd.']},
+ {ar:'ٱللَّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ',en:'Allahumma salli ʿala Muhammad',sn:'Salawat',m:'O Allah, send blessings upon Muhammad ﷺ',fl:'Marigold',dot:'#ff9a3c',pal:{p:'#ff9a3c',c:'#c0561c',d:'#e07a22'},sh:['.ppp.','ppcpp','pcccp','ppcpp','.ddd.']},
+ {ar:'سُبْحَانَ ٱللَّٰهِ وَبِحَمْدِهِ',en:'SubhanAllahi wa bihamdihi',m:'Glory be to Allah and praise be to Him',fl:'Morning glory',dot:'#35c6c0',pal:{p:'#35c6c0',c:'#fff7d6',d:'#1f948f'},sh:['ppppp','pdcdp','.ppp.','..d..']},
+ {ar:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِٱللَّٰهِ',en:'La hawla wa la quwwata illa billah',sn:'La hawla',m:'There is no power and no strength except with Allah',fl:'Iris',dot:'#4a55c9',pal:{p:'#4a55c9',c:'#ffd84a',d:'#323b96'},sh:['..p..','p.p.p','ppppp','.pcp.','dd.dd']},
+ {ar:'حَسْبُنَا ٱللَّٰهُ وَنِعْمَ ٱلْوَكِيلُ',en:"Hasbunallahu wa ni'mal wakeel",sn:'Hasbunallah',m:'Allah is enough for us, and He is the best to rely on',fl:'Hibiscus',dot:'#e0409e',pal:{p:'#e0409e',c:'#ffe36e',d:'#a8287a'},sh:['.p...p.','ppp.ppp','.ppcpp.','ppcccpp','.ppppp.','..d.d..']},
+ {ar:'رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ',en:'Rabbi inni lima anzalta ilayya min khairin faqeer',sn:'Dua of Musa',m:'My Lord, I am truly in need of whatever good You send down to me',fl:'Desert rose',dot:'#d4876a',pal:{p:'#e09a7c',c:'#fff0d6',d:'#b0634a'},sh:['.ppp.','pdpdp','ppcpp','pdpdp','.ddd.']}
+];
+const CSH=['.p.p.','ppcpp','.ppp.','p.d.p'];
+const COLS=['#ff6f91','#ffa94d','#ffe066','#8ce99a','#74c0fc','#9775fa','#f783ac','#f1f3f5'];
+const MS=[[1000,'A butterfly','flutters in'],[2000,'An olive tree','takes root'],[3000,'A little pond','fills with water'],[4000,'A rabbit','comes to visit'],[5000,'Songbirds','circle above'],[7000,'A date palm','rises up'],[10000,'A rainbow','arcs over the hills'],[15000,'Fireflies','begin to glow'],[20000,'A distant minaret','appears on the hill']];
+const AP=[[0,33],[1,33],[2,34]];
+const KEY='zikir-meadow-v1';
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ds(new Date());
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={cc:{},cu:[],cn:0,show:null,f:[],sel:1,snd:true,day:today(),td:0,goal:100,streak:0,lg:'',best:0,tm:0,tn:0,sets:0,ap:0,sea:'spring'};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object'){if(Array.isArray(r.c)){r.cc={};r.c.forEach((v,i)=>r.cc[i]=v);delete r.c}S=Object.assign(S,r)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const shade=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.72).toString(16).padStart(2,'0')).join('');
+let DM=new Map();
+function refreshD(){DM=new Map();D.forEach((d,i)=>DM.set(i,Object.assign({id:i},d)));
+ S.cu.forEach(u=>DM.set(u.id,{id:u.id,ar:u.ar||'',en:u.en,sn:u.en.length>18?u.en.slice(0,17)+'…':u.en,m:u.m||'',fl:'Wildflower',dot:u.col,pal:{p:u.col,c:'#ffe36e',d:shade(u.col)},sh:CSH,del:!!u.del,custom:true}))}
+refreshD();
+const get=id=>DM.get(id)||DM.get(0);
+const all=()=>[...DM.values()].filter(d=>!d.del);
+const visible=()=>{const v=all().filter(d=>!S.show||S.show.includes(d.id));return v.length?v:all()};
+const cnt=id=>S.cc[id]||0;
+const total=()=>Object.values(S.cc).reduce((a,b)=>a+b,0);
+const has=n=>total()>=n;
+const streak=()=>S.lg===today()||S.lg===yday()?S.streak:0;
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString();
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const newDay=()=>{if(S.day!==today()){S.day=today();S.td=0}};
+const pid=v=>/^c/.test(v)?v:+v;
+if(!DM.has(S.sel)||get(S.sel).del)S.sel=visible()[0].id;
+
+/* ---------- canvas ---------- */
+const cv=$('cv'),cx=cv.getContext('2d'),stage=$('stage');
+const st=document.createElement('canvas'),sx=st.getContext('2d');
+let W=130,H=140,HY=56,dirty=true,parts=[];
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const hash=n=>{n=(n^61)^(n>>>16);n=Math.imul(n,9);n^=n>>>4;n=Math.imul(n,0x27d4eb2d);n^=n>>>15;return (n>>>0)/4294967296};
+function px(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),w,h)}
+function spr(c,rows,x,y,pal,s=1){for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++){const k=rows[j][i];if(k!=='.'&&pal[k]){c.fillStyle=pal[k];c.fillRect(Math.round(x+i*s),Math.round(y+j*s),s,s)}}}
+function disc(c,x0,y0,r,col){c.fillStyle=col;for(let dy=-r;dy<=r;dy++){const w=Math.floor(Math.sqrt(r*r-dy*dy));c.fillRect(Math.round(x0-w),Math.round(y0+dy),2*w+1,1)}}
+function oval(c,x0,y0,rx,ry,col){c.fillStyle=col;for(let dy=-ry;dy<=ry;dy++){const w=Math.floor(rx*Math.sqrt(1-(dy*dy)/(ry*ry)));c.fillRect(Math.round(x0-w),Math.round(y0+dy),2*w+1,1)}}
+const DAY={sky:['#7ec8f0','#92d2f3','#a8dcf6','#c2e8f8'],h1:'#8fcf7a',h2:'#6fbd5f',g:'#5bb24f',gs:'#4d9e44',gl:'#7cc860',soil:'#8a5a32',soil2:'#6b4423',stem:'#3f9b3f',leaf:'#6cc24a',water:'#4aa3d8',wl:'#bfe6ff',trunk:'#7a5230',leafT:'#6f9a4c',sil:'#5d8fa8',night:false};
+const NIGHT={sky:['#121836','#18204a','#1f295a','#283468'],h1:'#2c4f45',h2:'#2a5a3c',g:'#2f6a3a',gs:'#275a31',gl:'#3b7d45',soil:'#4a3220',soil2:'#3a2617',stem:'#2f7a34',leaf:'#4f9a3e',water:'#2a4f7a',wl:'#5f86b8',trunk:'#4e3422',leafT:'#3e6a37',sil:'#1a2a3a',night:true};
+const SEA={
+ spring:{d:{sky:['#86ccf0','#a2d8f2','#c6e2f2','#f3dcea'],h1:'#a6d98a',h2:'#80c56b',g:'#6dbb5a',gs:'#5aa84e',gl:'#86cc6e',pk:'#f6a8c8',leafT:'#f29bbf',tl:'#ffd3e5'},n:{pk:'#b0708f',leafT:'#b86f93',tl:'#d495b2'},fx:['#ffc4dc','#ffaacb','#fff0f6']},
+ summer:{d:{sky:['#4fb3ec','#69c0f0','#86ccf2','#a6daf6'],h1:'#9ccc5a',h2:'#7cbb48',g:'#6cb83f',gs:'#5ca536',gl:'#94d35a'},n:{},fx:['#fff3a0']},
+ autumn:{d:{sky:['#8fc3e0','#a5cfe4','#bcdbe8','#d6e6ea'],h1:'#d9a24a',h2:'#c47f35',g:'#a7a23f',gs:'#8f8a33',gl:'#d4a84a',leafT:'#d9772b',stem:'#6f8a2f',leaf:'#a3a83a'},n:{h1:'#4b3f2c',h2:'#5a4a2e',g:'#5a5a2e',gs:'#4b4a26',gl:'#7a6a36',leafT:'#8a4a22'},fx:['#e8732c','#c9452b','#e0a23a']},
+ winter:{d:{sky:['#a9c3dc','#bccfe3','#cfdcea','#e2eaf2'],h1:'#e8eef6',h2:'#dbe5f0',g:'#eef3f8',gs:'#d3deea',gl:'#ffffff',leafT:'#b9cbc2',water:'#9ccbe8',wl:'#eef8ff',soil:'#8a6a50',soil2:'#6b5240',stem:'#4f8f55',leaf:'#7fb27a'},n:{h1:'#7d8fae',h2:'#93a4c0',g:'#9fb0c8',gs:'#8798b3',gl:'#c3d0e2',leafT:'#7f938e',water:'#5a7ea8'},fx:['#ffffff']}};
+const P=()=>{const n=isDark(),s=SEA[S.sea]||SEA.spring;return Object.assign({},n?NIGHT:DAY,n?s.n:s.d)};
+const patch=()=>({x:Math.round(W/2),y:H-9});
+const pondY=()=>Math.round(HY+(H-HY)*.3);
+function flowerPos(i){let k=0;for(;;){const a=hash(i*7919+k*131+17),b=hash(i*104729+k*977+3);const x=3+a*(W-6),y=HY+8+b*(H-HY-12);const p=patch();k++;
+ if(k<12&&Math.abs(x-p.x)<18&&y>p.y-20)continue;
+ if(k<12&&((x-W*.7)/24)**2+((y-pondY())/9)**2<1)continue;
+ return{x:Math.round(x),y:Math.round(y)}}}
+function drawFlower(c,d,x,y,pal){const f=get(d),sh=f.sh,w=sh[0].length;const p=Object.assign({g:pal.stem,l:pal.leaf},f.pal);spr(c,STEM,x-2,y-4,p);spr(c,sh,x-Math.floor(w/2),y-4-sh.length,p)}
+function buildStatic(){
+ const p=P();st.width=W;st.height=H;const c=sx;
+ const bh=Math.ceil(HY/4);p.sky.forEach((col,i)=>px(c,0,i*bh,W,bh+1,col));
+ if(p.night){disc(c,W-22,14,6,'#f4f0d0');disc(c,W-19,12,6,p.sky[0])}else if(S.sea==='winter'){disc(c,W-22,14,6,'#fff6d8')}else{const r=S.sea==='summer'?8:7;disc(c,W-22,14,r,'#ffe98a');disc(c,W-22,14,r-2,'#fff3b8')}
+ if(has(10000)){const cols=['#ff6b6b','#ffb347','#ffe66d','#7bd389','#6ec6ff','#a68bff'];c.globalAlpha=p.night?.35:.6;cols.forEach((col,i)=>{c.strokeStyle=col;c.lineWidth=1.4;c.beginPath();c.arc(W*.42,HY+4,W*.42-i*1.6,Math.PI,0);c.stroke()});c.globalAlpha=1}
+ for(let x=0;x<W;x++){const y=HY-6-Math.round(Math.sin(x*.045+1)*5+Math.sin(x*.13)*1.5);px(c,x,y,1,HY-y,p.h1)}
+ if(has(20000)){const mx=Math.round(W*.28),my=HY-12-Math.round(Math.sin(mx*.045+1)*5);px(c,mx,my-14,3,15,p.sil);px(c,mx-1,my-15,5,1,p.sil);disc(c,mx+1,my-17,2,p.sil);px(c,mx+1,my-21,1,2,p.sil);px(c,mx+5,my-3,8,4,p.sil);disc(c,mx+9,my-4,3,p.sil)}
+ for(let x=0;x<W;x++){const y=HY-2-Math.round(Math.sin(x*.07+3)*3);px(c,x,y,1,HY-y+1,p.h2)}
+ px(c,0,HY,W,H-HY,p.g);
+ for(let i=0;i<W*H/28;i++){const x=hash(i*31+5)*W,y=HY+2+hash(i*17+9)*(H-HY);px(c,x,y,1,1,i%3?p.gs:p.gl);if(i%5==0)px(c,x+1,y-1,1,1,p.gs)}
+ if(S.sea==='spring'){for(let i=0;i<W*H/260;i++){const x=hash(i*53+7)*W,y=HY+3+hash(i*29+1)*(H-HY-3);px(c,x,y,2,1,p.pk);px(c,x,y-1,1,1,p.tl)}}
+ if(has(2000)){const tx=Math.round(W*.16),ty=HY+10;oval(c,tx,ty+1,9,2,p.gs);px(c,tx-1,ty-12,3,13,p.trunk);px(c,tx-3,ty-9,2,1,p.trunk);disc(c,tx-5,ty-16,6,p.leafT);disc(c,tx+5,ty-17,6,p.leafT);disc(c,tx,ty-22,7,p.leafT);disc(c,tx-2,ty-21,3,p.tl||p.gl);if(S.sea==='winter'){px(c,tx-9,ty-22,7,1,'#fff');px(c,tx-4,ty-29,9,1,'#fff');px(c,tx+2,ty-23,8,1,'#fff')}}
+ if(has(7000)){const tx=Math.round(W*.88),ty=HY+12;oval(c,tx,ty+1,6,2,p.gs);for(let i=0;i<20;i++)px(c,tx+Math.round(Math.sin(i*.12)*3),ty-i,2,1,p.trunk);const top={x:tx+Math.round(Math.sin(2.3)*3),y:ty-21};[[-1,-.2],[1,-.2],[-1,.4],[1,.4],[-.5,-.8],[.5,-.8]].forEach(([dx,dy])=>{for(let k=1;k<9;k++)px(c,top.x+dx*k,top.y+dy*k+(k*k)/12,2,1,p.night?'#3a6a36':S.sea==='winter'?'#6f9a74':'#4f9a3a')});px(c,top.x-1,top.y+1,4,2,'#c07a2c')}
+ if(has(3000)){const py=pondY(),pxx=Math.round(W*.7);oval(c,pxx,py,20,6,p.gs);oval(c,pxx,py,18,5,p.water);px(c,pxx-9,py-2,6,1,p.wl);px(c,pxx+4,py+1,4,1,p.wl);disc(c,pxx+10,py-1,1,'#5aa84a');px(c,pxx+10,py-2,1,1,'#ff9ec7')}
+ const fl=S.f.map((d,i)=>({d,...flowerPos(i)})).sort((a,b)=>a.y-b.y);
+ fl.forEach(f=>drawFlower(c,f.d,f.x,f.y,p));
+ const q=patch();oval(c,q.x,q.y,12,4,p.soil2);oval(c,q.x,q.y-1,11,3,p.soil);
+ dirty=false;
+}
+const GROW=[['.b.'],['l.l','.g.'],['l...l','.l.l.','..g..','..g..'],['..p..','.gpg.','.ggg.','l.g.l','.lgl.','..g..'],['.ppp.','.ppp.','.gpg.','.ggg.','l.g.l','.lgl.','..g..']];
+const stage4=n=>n<15?0:n<40?1:n<70?2:n<90?3:4;
+const clouds=[0,1,2].map(i=>({x:hash(i+40)*160,y:6+i*9,w:10+i*3}));
+function weather(tt){
+ const fx=(SEA[S.sea]||SEA.spring).fx,s=S.sea;
+ const n=s==='winter'?36:s==='autumn'?12:s==='spring'?12:6;
+ for(let i=0;i<n;i++){
+  const sp=s==='winter'?7+hash(i+3)*6:4+hash(i+3)*3;
+  let x=(hash(i+11)*W+Math.sin(tt*(.8+hash(i))+i)*(s==='summer'?3:6)+(s==='autumn'||s==='spring'?tt*5:0))%W;if(x<0)x+=W;
+  const y=s==='summer'?HY+hash(i+19)*(H-HY-10)+Math.sin(tt+i)*3:(hash(i+23)*(H+10)+tt*sp)%(H+10)-5;
+  if(s==='summer'&&Math.sin(tt*1.5+i)<.2)continue;
+  px(cx,x,y,(s==='autumn'||s==='spring')&&i%2?2:1,1,fx[i%fx.length]);
+ }
+}
+function frame(t){
+ const p=P();cx.clearRect(0,0,W,H);cx.drawImage(st,0,0);
+ const tt=RM.matches?0:t/1000;
+ if(p.night){for(let i=0;i<24;i++){const x=hash(i*3+1)*W,y=hash(i*5+2)*(HY-10);if(Math.sin(tt*2+i)>-.6)px(cx,x,y,1,1,i%4?'#dfe6ff':'#fff7c0')}}
+ else clouds.forEach((k,i)=>{const x=((k.x+tt*(2+i))%(W+40))-20,col=S.sea==='winter'?'#f2f6fa':'#fff';oval(cx,x,k.y,k.w,2,col);oval(cx,x+3,k.y-2,k.w*.5,2,col)});
+ if(has(5000)){for(let i=0;i<3;i++){const x=((tt*(9+i*2)+i*50)%(W+20))-10,y=10+i*6+Math.sin(tt*2+i)*2;spr(cx,Math.floor(tt*4+i)%2?['b.b','.b.']:['...','bbb'],x,y,{b:p.night?'#9aa6c8':'#2c3e50'})}}
+ if(has(4000)){const hop=Math.max(0,Math.sin(tt*3))*(Math.floor(tt/3)%2?3:0);const rx=Math.round(W*.16)+10+Math.round((Math.sin(tt*.2)+1)*6);spr(cx,['.w.w..','.w.w..','.wwww.','wkwwwn','.wwwww','.w..w.'],rx,HY+6-hop,{w:S.sea==='winter'?'#c9b49a':p.night?'#d9d2c4':'#f6f1e6',k:'#222',n:'#f4a0b5'})}
+ const nb=has(1000)?Math.min(12,Math.floor(total()/1000)):0;
+ for(let i=0;i<nb;i++){const a=tt*(.35+hash(i+9)*.3)+i*2.1;const x=W*.5+Math.sin(a)*W*.42*hash(i+3)+Math.sin(a*2.3)*8,y=HY+4+((Math.cos(a*.8)+1)/2)*(H-HY-24)-6;const cols=['#ff9f43','#ff6fae','#ffe66d','#9be7ff','#c7a3ff'];spr(cx,Math.floor(tt*8+i)%2?['o.o','.b.','o.o']:['.o.','.b.','.o.'],x,y,{o:cols[i%5],b:'#3a2a1a'})}
+ if(has(15000)){for(let i=0;i<14;i++){const x=hash(i+70)*W+Math.sin(tt+i)*4,y=HY+hash(i+90)*(H-HY-8)+Math.cos(tt*.7+i)*3;if(Math.sin(tt*2+i*1.7)>(p.night?-.3:.5))px(cx,x,y,1,1,'#fff27a')}}
+ weather(tt);
+ const q=patch(),d=get(S.sel),n=cnt(S.sel)%100,g=GROW[stage4(n)],pal={b:p.soil2,g:p.stem,l:p.leaf,p:d.pal.p};
+ if(n>=90&&!RM.matches){cx.globalAlpha=.25+.15*Math.sin(tt*5);disc(cx,q.x,q.y-9,8,'#fff6b0');cx.globalAlpha=1}
+ spr(cx,g,q.x-g[0].length,q.y-2-g.length*2,pal,2);
+ parts=parts.filter(o=>(o.l-=1)>0);parts.forEach(o=>{o.x+=o.vx;o.y+=o.vy;o.vy+=.04;px(cx,o.x,o.y,1,1,o.c)});
+}
+let last=0;
+function loop(t){if(dirty)buildStatic();if(t-last>66||RM.matches&&t-last>400){frame(t);last=t}requestAnimationFrame(loop)}
+function size(){const r=stage.getBoundingClientRect();const s=Math.max(2,Math.min(6,Math.round(r.width/132)));W=Math.max(80,Math.round(r.width/s));H=Math.max(70,Math.round(r.height/s));HY=Math.round(H*.4);cv.width=W;cv.height=H;dirty=true}
+const ro=new ResizeObserver(size);ro.observe(stage);
+const mo=new MutationObserver(()=>dirty=true);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>dirty=true);
+function burst(x,y,cols,n){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=.3+Math.random()*.9;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.6,l:20+Math.random()*20,c:cols[i%cols.length]})}}
+
+/* ---------- sound ---------- */
+let ac=null;
+function unlock(){if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();if(!unlock.done){const b=ac.createBuffer(1,1,22050),src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start(0);unlock.done=true}}catch(e){}}
+['touchend','pointerup','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,true));
+function tone(f,dur,vol,at=0){if(!S.snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t0=ac.currentTime+at;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+dur+.02)}catch(e){}}
+const chime=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.5,.08,i*.09));
+const ding=()=>{tone(880,.25,.06);tone(1175,.35,.05,.08)};
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+
+/* ---------- UI ---------- */
+let tmr;
+function toast(a,b){const el=$('toast');el.textContent=a;if(b){const s=document.createElement('small');s.textContent=b;el.append(s)}el.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>el.classList.remove('on'),3400)}
+const target=()=>S.tm===2?AP[S.ap][1]:33;
+const nm=d=>d.sn||d.en;
+function fit(){const dt=$('dt');let k=1;dt.style.setProperty('--k',k);while(k>.7&&dt.scrollHeight>dt.clientHeight+1){k-=.05;dt.style.setProperty('--k',k)}}
+let lastSel=null,lastChips='';
+function render(){
+ newDay();
+ const d=get(S.sel),n=cnt(S.sel);
+ const ch=visible().map(x=>`<button class="chip" data-i="${esc(x.id)}" aria-pressed="${x.id===S.sel}"><i style="background:${esc(x.dot)}"></i>${esc(nm(x))}</button>`).join('');
+ if(ch!==lastChips){$('chips').innerHTML=ch;lastChips=ch}
+ if(lastSel!==S.sel){lastSel=S.sel;
+  $('ar').textContent=d.ar;$('rumi').textContent=d.en;$('tr').textContent=d.m;
+  const long=d.ar.length>26||d.en.length>30||d.m.length>48;
+  $('dz').classList.toggle('long',long);$('dz').classList.toggle('short',!long);fit()}
+ const ce=$('count'),ft=fmt(n);ce.innerHTML=ft.split('').map(ch=>/\d/.test(ch)?`<span>${ch}</span>`:`<span class="cm">${esc(ch)}</span>`).join('');ce.setAttribute('aria-label',ft);
+ const b=$('bar');b.style.width=(n%100)+'%';b.style.background=d.dot;
+ $('nextF').textContent=`${100-n%100} more for a ${d.fl.toLowerCase()}`;
+ const tot=total(),m=MS.find(x=>x[0]>tot);
+ $('nextM').textContent=m?`${m[1].replace(/^An? (.)/,(x,c)=>c.toUpperCase())} at ${fmt(m[0])}`:`Butterfly every 1,000`;
+ const sk=streak();
+ $('today').textContent=`${fmt(S.td)} / ${fmt(S.goal)} today${sk>1?' · '+sk+'-day streak':''}`;
+ $('gbar').style.width=Math.min(100,S.td/S.goal*100)+'%';
+ const tas=$('tas');tas.hidden=!S.tm;
+ if(S.tm){const tg=target();
+  $('tlab').textContent=S.tm===1?`Set ${S.sets+1} · ${S.tn} / 33`:`After prayer ${S.ap+1} of 3 · ${S.tn} / ${tg}`;
+  $('beads').innerHTML=Array.from({length:tg},(_,i)=>`<i class="${i<S.tn?'on':''}"></i>`).join('')}
+}
+let fw=0;const pro=new ResizeObserver(()=>{const w=$('dt').clientWidth;if(w!==fw){fw=w;fit()}});pro.observe($('dt'));
+function tap(){
+ newDay();
+ const before=total();S.cc[S.sel]=cnt(S.sel)+1;S.td++;
+ const d=get(S.sel),n=cnt(S.sel),q=patch();
+ $('hint').style.opacity=0;
+ const c=$('count');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),90);
+ burst(q.x,q.y-6,[P().leaf],1);
+ tone(660,.06,.025);buzz(8);
+ if(n%100===0){S.f.push(S.sel);dirty=true;const fp=flowerPos(S.f.length-1);burst(fp.x,fp.y-6,[d.pal.p,'#fff6b0',d.pal.c],18);burst(q.x,q.y-8,[d.pal.p,'#fff6b0'],12);chime();toast(`A ${d.fl.toLowerCase()} opened`,`${fmt(n)} × ${nm(d)} · flower #${S.f.length} in your meadow`)}
+ const tot=before+1;
+ if(tot%1000===0){dirty=true;const m=MS.find(x=>x[0]===tot);setTimeout(chime,350);toast(m?`${m[1]} ${m[2]}`:`Another butterfly arrives`,`${fmt(tot)} dhikr in all. MashaAllah!`)}
+ if(S.td===S.goal){S.streak=S.lg===yday()?S.streak+1:S.lg===today()?S.streak:1;S.lg=today();S.best=Math.max(S.best,S.streak);setTimeout(chime,200);toast('Daily goal reached!',`${fmt(S.goal)} today${S.streak>1?' · '+S.streak+'-day streak':''}. May Allah accept it.`)}
+ if(S.tm){S.tn++;if(S.tn>=target()){S.tn=0;buzz([40,60,40]);
+  if(S.tm===1){S.sets++;ding();toast(`Set ${S.sets} complete`,`33 × ${nm(d)}`)}
+  else if(S.ap<2){S.ap++;S.sel=AP[S.ap][0];ding();toast(`${d.en} done`,`Now ${AP[S.ap][1]} × ${get(S.sel).en}`)}
+  else{S.ap=0;S.sel=0;chime();toast('Tasbih complete','33 · 33 · 34. May Allah accept it.')}}}
+ save();render();
+}
+function undo(){if(S.tm&&S.tn>0)S.tn--;else if(S.tm===1&&S.sets>0){S.sets--;S.tn=32}else if(S.tm===2&&S.ap>0){S.ap--;S.sel=AP[S.ap][0];S.tn=AP[S.ap][1]-1}
+ const j=S.sel;if(!cnt(j)){render();return}if(cnt(j)%100===0){const k=S.f.lastIndexOf(j);if(k>-1)S.f.splice(k,1);dirty=true}if(total()%1000===0)dirty=true;S.cc[j]=cnt(j)-1;if(S.td>0)S.td--;save();render()}
+stage.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();tap()});
+stage.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)tap()}});
+function select(id){if(id===S.sel)return;S.sel=id;if(S.tm===2){S.tm=1;S.tn=0;toast('Switched to sets of 33','After-prayer tasbih paused')}else if(S.tm===1)S.tn=0;save();render()}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;select(pid(b.dataset.i));b.scrollIntoView({inline:'nearest',block:'nearest'})});
+$('undo').onclick=undo;
+$('trs').onclick=()=>{S.tn=0;S.sets=0;if(S.tm===2){S.ap=0;S.sel=0}save();render()};
+const open=(id,on)=>$(id).classList.toggle('on',on);
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>open(b.closest('.dlg').id,false));
+$('garden').onclick=()=>{
+ const tot=total(),g=$('gbody');
+ const per=[...DM.values()].filter(d=>!d.del||cnt(d.id)).map(d=>`<div class="row"><span><b style="color:${esc(d.pal.d)}">■</b> ${esc(nm(d))}</span><span>${fmt(cnt(d.id))} · ${S.f.filter(x=>x===d.id).length} ${esc(d.fl.toLowerCase())}</span></div>`).join('');
+ const ms=MS.map(m=>`<div class="row ${tot>=m[0]?'':'lock'}"><span>${tot>=m[0]?'✓':'·'} ${m[1]}</span><span>${fmt(m[0])}</span></div>`).join('');
+ g.innerHTML=`<p><b>${fmt(tot)}</b> dhikr · <b>${S.f.length}</b> flowers · <b>${fmt(S.td)}</b> today</p><p>Daily goal ${fmt(S.goal)} · streak <b>${streak()}</b> day${streak()===1?'':'s'} · best ${S.best}</p><h3>Flowers by zikir</h3>${per}<h3>Milestones</h3>${ms}<p class="note">Every 100 of one zikir opens its flower. Every 1,000 in total brings a butterfly. Counts are kept in this browser on this device.</p>`;
+ open('gdlg',true)};
+let cfCol=COLS[0],delId=null;
+function syncSet(){
+ $('gin').value=S.goal;
+ document.querySelectorAll('#gpre button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.goal));
+ document.querySelectorAll('#tmode button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===S.tm));
+ document.querySelectorAll('#seas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.sea));
+ $('snd').textContent=S.snd?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',S.snd);
+ const vis=visible().map(d=>d.id);
+ $('shows').innerHTML=all().map(d=>`<div class="row"><label><input type="checkbox" data-id="${esc(d.id)}" ${vis.includes(d.id)?'checked':''}><i style="background:${esc(d.dot)}"></i>${esc(nm(d))}</label>${d.custom?`<button class="sm" data-del="${esc(d.id)}">Remove</button>`:''}</div>`).join('');
+ $('cfCol').innerHTML=COLS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Colour ${c}" aria-pressed="${c===cfCol}"></button>`).join('');
+}
+const setGoal=v=>{v=Math.round(+v);if(v>=1&&v<=100000){S.goal=v;save();render();syncSet()}};
+$('set').onclick=$('goalBtn').onclick=()=>{syncSet();open('sdlg',true)};
+$('gin').addEventListener('change',e=>setGoal(e.target.value));
+$('gpre').onclick=e=>{const b=e.target.closest('button');if(b)setGoal(b.dataset.g)};
+$('shows').addEventListener('change',e=>{const c=e.target.closest('input');if(!c)return;
+ const ids=[...$('shows').querySelectorAll('input:checked')].map(x=>pid(x.dataset.id));
+ if(!ids.length){c.checked=true;toast('Keep at least one','Your top row needs a zikir');return}
+ S.show=ids.length===all().length?null:ids;
+ if(!ids.includes(S.sel))S.sel=ids[0];save();render()});
+$('shows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;delId=pid(b.dataset.del);const d=get(delId);
+ $('dmsg').textContent=`"${d.en}" will leave your top row and settings. Its ${fmt(cnt(delId))} count and its flowers stay in your meadow.`;open('ddlg',true)});
+$('dyes').onclick=()=>{const u=S.cu.find(x=>x.id===delId);if(u)u.del=true;if(S.show)S.show=S.show.filter(x=>x!==delId);refreshD();if(S.sel===delId)S.sel=visible()[0].id;save();lastSel=null;render();syncSet();open('ddlg',false)};
+$('cfCol').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;cfCol=b.dataset.c;syncSet()};
+$('cform').addEventListener('submit',e=>{e.preventDefault();
+ const en=$('cfEn').value.trim(),ar=$('cfAr').value.trim(),m=$('cfM').value.trim();
+ if(!en){$('cfErr').textContent='Please write the zikir in rumi first.';$('cfEn').focus();return}
+ $('cfErr').textContent='';
+ const id='c'+(++S.cn);S.cu.push({id,en,ar,m,col:cfCol});if(S.show)S.show.push(id);
+ refreshD();S.sel=id;if(S.tm===2){S.tm=1;S.tn=0}
+ $('cfEn').value=$('cfAr').value=$('cfM').value='';save();render();syncSet();
+ toast('Zikir added',`${en} · it grows a ${cfCol===COLS[7]?'white':'new'} wildflower`)});
+$('tmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tm=+b.dataset.t;S.tn=0;S.sets=0;S.ap=0;if(S.tm===2)S.sel=0;save();render();syncSet()};
+$('seas').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sea=b.dataset.s;dirty=true;save();syncSet()};
+$('snd').onclick=()=>{S.snd=!S.snd;save();syncSet()};
+$('rst').onclick=()=>{open('sdlg',false);open('rdlg',true)};
+$('ryes').onclick=()=>{S.cc={};S.f=[];S.td=0;S.streak=0;S.lg='';S.best=0;S.tn=0;S.sets=0;S.ap=0;save();dirty=true;render();open('rdlg',false);toast('A fresh meadow','Bismillah')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')['gdlg','sdlg','rdlg','ddlg'].forEach(i=>open(i,false))});
+['gdlg','sdlg','rdlg','ddlg'].forEach(i=>$(i).addEventListener('click',e=>{if(e.target.id===i)open(i,false)}));
+if(total()>0)$('hint').style.opacity=0;
+size();render();requestAnimationFrame(loop);
+if(document.fonts)document.fonts.ready.then(fit);
+}
+</script>
+</body>
+</html>
