@@ -12,37 +12,38 @@
    PICTURE: the meadow itself, full height, tap anywhere in it; seed in a soil patch grows as you count.
    COLOUR and TYPE: sky and meadow fields that change with the season, deep moss panel, each dhikr its own flower colour; Pixelify Sans + Amiri.
    LAYOUT: phone-first column: goal + dhikr chips, meadow (tap target), fixed-height counter panel with tasbih beads, progress and next milestone. */
-:root{color-scheme:light dark;--bg:light-dark(#9ed8f5,#141a38);--ink:light-dark(#173020,#eaf3e4);--panel:light-dark(#1f4a2e,#13261b);--panel2:light-dark(#2a5c3a,#1c3626);--soft:#cfe6c4;--acc:#ffd54a}
+:root{color-scheme:light dark;--bg:light-dark(#9ed8f5,#141a38);--ink:light-dark(#16213a,#e6ecf6);--panel:light-dark(#163a3a,#0e2626);--panel2:light-dark(#1f4b4b,#173737);--soft:#bfe0da;--acc:#ffd54a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;justify-content:center}
 .app{width:100%;max-width:540px;height:100dvh;display:flex;flex-direction:column;background:var(--panel)}
-header{background:var(--panel);color:#eef6e8;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;flex-direction:column;gap:8px}
+header{background:var(--panel);color:#eaf6f4;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;flex-direction:column;gap:8px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 h1{font:600 22px/1.05 "Pixelify Sans",monospace;margin:0;letter-spacing:.5px}
 .goal{display:flex;flex-direction:column;align-items:flex-end;gap:3px;font:400 14px/1.1 "Pixelify Sans",monospace;color:var(--soft);background:none;border:0;padding:4px 0;cursor:pointer}
-.goal .gb{width:120px;height:6px;background:#0b1f12;box-shadow:0 0 0 1px #3d6e4b}
+.goal .gb{width:120px;height:6px;background:#08201f;box-shadow:0 0 0 1px #3a6e6a}
 .goal .gb b{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;border:2px solid #3d6e4b;background:var(--panel2);color:#eef6e8;font:500 15px "Pixelify Sans",monospace;border-radius:4px;cursor:pointer;white-space:nowrap}
+.chip{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 10px;border:2px solid #3a6e6a;background:var(--panel2);color:#eaf6f4;font:500 15px "Pixelify Sans",monospace;border-radius:4px;cursor:pointer;white-space:nowrap}
 .chip i{width:12px;height:12px;display:block;box-shadow:0 0 0 2px #0003}
-.chip[aria-pressed=true]{border-color:var(--acc);background:#33704a}
+.chip[aria-pressed=true]{border-color:var(--acc);background:#2a6662}
 .stage{flex:1;position:relative;min-height:190px;touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none;overflow:hidden}
 .stage:focus-visible{box-shadow:inset 0 0 0 3px var(--acc)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .hint{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);font:600 15px "Pixelify Sans",monospace;color:#fff;background:#0007;padding:6px 12px;border-radius:4px;pointer-events:none;white-space:nowrap;transition:opacity .6s}
 .toast{position:absolute;left:12px;right:12px;top:12px;margin:auto;max-width:400px;background:#fffbea;color:#3a2d06;border:3px solid #3a2d06;box-shadow:4px 4px 0 #0005;padding:10px 14px;font:600 16px/1.3 "Pixelify Sans",monospace;text-align:center;opacity:0;transform:translateY(-12px);transition:.35s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
+.toast{z-index:3}
 .toast small{display:block;font:500 14px Nunito,sans-serif;margin-top:2px}
-.panel{background:var(--panel);color:#eef6e8;padding:10px 16px calc(12px + env(safe-area-inset-bottom));display:grid;gap:9px}
+.panel{background:var(--panel);color:#eaf6f4;padding:10px 16px calc(12px + env(safe-area-inset-bottom));display:grid;gap:9px}
 .dz{display:flex;align-items:center;justify-content:space-between;gap:12px;height:116px}
 .dt{flex:1;height:100%;display:flex;flex-direction:column;justify-content:center;gap:1px;overflow:hidden;--k:1}
 .ar{font:700 calc(var(--a,28px)*var(--k))/1.75 Amiri,serif;direction:rtl;text-align:right}
 .ar:empty{display:none}
 .dz.long .ar{--a:22px}
-.rumi{font:700 max(12px,calc(15px*var(--k)))/1.3 Nunito,sans-serif;color:#eef6e8}
+.rumi{font:700 max(12px,calc(15px*var(--k)))/1.3 Nunito,sans-serif;color:#eaf6f4}
 .tr{font:500 max(12px,calc(13px*var(--k)))/1.3 Nunito,sans-serif;color:var(--soft);font-style:italic}
 .tr:empty{display:none}
 .rumi,.tr{text-align:left}
@@ -50,20 +51,20 @@ h1{font:600 22px/1.05 "Pixelify Sans",monospace;margin:0;letter-spacing:.5px}
 .count span{display:inline-block;text-align:center;width:.6em}
 .count span.cm{width:.28em}
 .count.bump{transform:scale(1.08)}
-.tas{display:grid;gap:6px;background:#0b1f1288;border:2px solid #3d6e4b;padding:8px 10px;border-radius:4px}
+.tas{display:grid;gap:6px;background:#08201f88;border:2px solid #3a6e6a;padding:8px 10px;border-radius:4px}
 .tas[hidden]{display:none}
 .tl{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 15px "Pixelify Sans",monospace}
-.tl button{min-height:32px;padding:0 10px;background:none;border:1px solid #3d6e4b;color:var(--soft);font:500 13px Nunito,sans-serif;border-radius:4px;cursor:pointer}
+.tl button{min-height:32px;padding:0 10px;background:none;border:1px solid #3a6e6a;color:var(--soft);font:500 13px Nunito,sans-serif;border-radius:4px;cursor:pointer}
 .beads{display:flex;gap:2px}
-.beads i{flex:1;height:9px;background:#21402c;border-radius:2px}
+.beads i{flex:1;height:9px;background:#1f4746;border-radius:2px}
 .beads i.on{background:var(--acc)}
-.bar{height:14px;background:#0b1f12;border:2px solid #0b1f12;box-shadow:0 0 0 2px #3d6e4b}
+.bar{height:14px;background:#08201f;border:2px solid #08201f;box-shadow:0 0 0 2px #3a6e6a}
 .bar b{display:block;height:100%;width:0;transition:width .15s}
 .meta{display:flex;justify-content:space-between;gap:10px;font:500 14px Nunito,sans-serif;color:var(--soft)}
 .meta span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta span:last-child{flex:none}
 .btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-button.b{min-height:44px;background:var(--panel2);color:#eef6e8;border:2px solid #3d6e4b;border-radius:4px;font:500 15px "Pixelify Sans",monospace;cursor:pointer}
+button.b{min-height:44px;background:var(--panel2);color:#eaf6f4;border:2px solid #3a6e6a;border-radius:4px;font:500 15px "Pixelify Sans",monospace;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button.b:active{transform:translateY(1px)}
 .dlg{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
@@ -74,6 +75,26 @@ button.b:active{transform:translateY(1px)}
 .card p{margin:6px 0}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed #2a220833}
 .row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+#gbody .row span:last-child{white-space:normal;text-align:right}
+.mnav{position:absolute;left:8px;top:8px;display:flex;align-items:stretch;gap:4px;z-index:1}
+.mnav[hidden]{display:none}
+.mnav button,.mnav span{background:#fffbeaee;color:#2a2208;border:2px solid #2a2208;box-shadow:2px 2px 0 #0005;font:600 14px "Pixelify Sans",monospace}
+.mnav button{width:34px;min-height:32px;padding:0;cursor:pointer}
+.mnav button:disabled{opacity:.35;cursor:default}
+.mnav span{display:flex;align-items:center;padding:0 8px}
+.bloom{position:absolute;left:0;right:0;top:34%;margin:auto;width:min(270px,86%);background:#fff4c2;color:#3a2d06;border:3px solid #3a2d06;box-shadow:5px 5px 0 #0006;padding:14px;text-align:center;font:600 22px "Pixelify Sans",monospace;opacity:0;transform:scale(.9);transition:.4s;pointer-events:none;z-index:2}
+.bloom.on{opacity:1;transform:none}
+.bloom small{display:block;font:500 14px/1.35 Nunito,sans-serif;margin-top:6px}
+.card button.glink{display:inline-block;min-height:36px;margin-top:4px;padding:0;border:0;background:none;color:#8a7a4a;font:500 13px Nunito,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.row.zr{display:block}
+.row.zr b{display:inline-block;width:16px}
+.row.zr>div:first-child{padding-left:16px;text-indent:-16px}
+.row.zr>div:first-child b{text-indent:0}
+.zs{margin:2px 0 0 16px;font-size:14px;color:#6b5a2a;font-variant-numeric:tabular-nums}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.card .gal button{display:block;width:100%;min-height:0;padding:0;border:0;background:none;text-align:left;font:500 13px/1.3 Nunito,sans-serif;color:#2a2208;cursor:pointer}
+.gal canvas{display:block;width:100%;border:3px solid #2a2208;image-rendering:pixelated;margin-bottom:4px}
+.gal b{font:600 14px "Pixelify Sans",monospace}
 .lock{opacity:.45}
 .card .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 .card button{min-height:44px;padding:0 14px;border:2px solid #2a2208;background:#fff;color:#2a2208;font:600 15px "Pixelify Sans",monospace;border-radius:4px;cursor:pointer}
@@ -85,7 +106,7 @@ button.b:active{transform:translateY(1px)}
 .card input[type=number],.card input[type=text]{min-height:44px;font:500 16px Nunito,sans-serif;padding:0 10px;border:2px solid #2a2208;border-radius:4px;background:#fff;color:#2a2208;width:100%}
 .gin input[type=number]{width:110px;font-family:"Pixelify Sans",monospace}
 .sh label{display:flex;align-items:center;gap:10px;flex:1;min-height:40px;cursor:pointer}
-.sh input{width:22px;height:22px;accent-color:#2a5c3a;flex:none}
+.sh input{width:22px;height:22px;accent-color:#1f4b4b;flex:none}
 .sh i{width:12px;height:12px;flex:none;box-shadow:0 0 0 1px #0004}
 .cf{display:grid;gap:8px}
 .cf label{font:600 14px Nunito,sans-serif;display:grid;gap:3px}
@@ -94,6 +115,25 @@ button.b:active{transform:translateY(1px)}
 .sw button[aria-pressed=true]{outline:3px solid #2a2208;outline-offset:2px}
 .err{color:#b3261e;font-size:14px;min-height:1em;margin:0}
 .note{font-size:13px;color:#6b5a2a}
+.card.set{padding:0}
+.sethd{position:sticky;top:0;z-index:1;background:#fffbea;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px;border-bottom:3px solid #2a2208}
+.sethd h2{margin:0}
+details.sec{border-bottom:1px solid #2a22082e}
+details.sec summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:0 18px;cursor:pointer;font:600 17px "Pixelify Sans",monospace}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec summary:focus-visible{outline:3px solid #1f4b4b;outline-offset:-3px}
+details.sec summary .v{display:flex;align-items:center;gap:10px;font:500 14px Nunito,sans-serif;color:#6b5a2a;white-space:nowrap;overflow:hidden}
+details.sec summary .v::after{content:'›';font:600 22px/1 Nunito,sans-serif;color:#2a2208;transition:transform .2s}
+details.sec[open] summary .v::after{transform:rotate(90deg)}
+details.sec[open] summary{background:#f5efd6}
+.sbody{padding:6px 18px 18px}
+.sbody>.note:first-child{margin-top:4px}
+.sbody h4{font:700 14px Nunito,sans-serif;margin:16px 0 6px}
+#rinfo .row{align-items:flex-start}
+#rinfo .row>span:first-child{flex:1}
+#rinfo .row>span:last-child{font-size:14px;color:#6b5a2a;padding-top:2px}
+.foot{height:8px}
+.card button.lwarn{background:none;border:0;color:#b3261e;text-decoration:underline;font:600 15px Nunito,sans-serif}
 @media (prefers-reduced-motion:reduce){.count,.toast,.bar b,.goal .gb b{transition:none}}
 </style>
 </head>
@@ -107,6 +147,8 @@ button.b:active{transform:translateY(1px)}
     <canvas id="cv"></canvas>
     <div class="hint" id="hint">Tap the meadow to count</div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="mnav" id="mnav" dir="ltr" hidden><button id="mprev" aria-label="Older meadow">&lt;</button><span id="mlab"></span><button id="mnext" aria-label="Newer meadow">&gt;</button></div>
+    <div class="bloom" id="bloom" role="status"></div>
   </div>
   <section class="panel">
     <div class="dz" id="dz">
@@ -127,34 +169,59 @@ button.b:active{transform:translateY(1px)}
   </section>
 </div>
 <div class="dlg" id="gdlg" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="card"><h2 id="gt">Your garden</h2><div id="gbody"></div><div class="acts"><button data-close>Close</button></div></div></div>
-<div class="dlg" id="sdlg" role="dialog" aria-modal="true" aria-labelledby="stt"><div class="card"><h2 id="stt">Settings</h2>
-  <h3>Daily goal</h3>
-  <div class="gin"><input id="gin" type="number" inputmode="numeric" min="1" max="100000" aria-label="Daily goal"><span>a day</span></div>
-  <div class="seg" id="gpre" style="margin-top:6px"><button data-g="33">33</button><button data-g="100">100</button><button data-g="300">300</button><button data-g="1000">1,000</button></div>
-  <h3>Zikir at the top</h3>
-  <p class="note">Tick your favourites to keep the top row short. Hidden zikir keep their counts and flowers.</p>
-  <div class="sh" id="shows"></div>
-  <h3>Add your own zikir</h3>
-  <form class="cf" id="cform" novalidate>
-    <label>Rumi (required)<input type="text" id="cfEn" maxlength="70" placeholder="e.g. Ya Hayyu Ya Qayyum" autocomplete="off"></label>
-    <label>Arabic (optional)<input type="text" id="cfAr" maxlength="70" dir="rtl" autocomplete="off"></label>
-    <label>Translation (optional)<input type="text" id="cfM" maxlength="100" autocomplete="off"></label>
-    <div><div style="font:600 14px Nunito,sans-serif;margin-bottom:4px">Flower colour</div><div class="sw" id="cfCol"></div></div>
-    <p class="err" id="cfErr" role="alert"></p>
-    <div class="seg"><button type="submit">Add zikir</button></div>
-  </form>
-  <h3>Tasbih counter</h3>
-  <div class="seg" id="tmode"><button data-t="0">Off</button><button data-t="1">Sets of 33</button><button data-t="2">After prayer</button></div>
-  <p class="note">After prayer runs 33 Subhanallah, 33 Alhamdulillah, then 34 Allahu Akbar, moving on by itself.</p>
-  <h3>Season</h3>
-  <div class="seg" id="seas"><button data-s="spring">Spring</button><button data-s="summer">Summer</button><button data-s="autumn">Autumn</button><button data-s="winter">Winter</button></div>
-  <h3>Sound</h3>
-  <div class="seg"><button id="snd"></button></div>
-  <h3>Start over</h3>
-  <div class="seg"><button class="warn" id="rst">Reset meadow…</button></div>
-  <div class="acts"><button data-close>Done</button></div>
+<div class="dlg" id="mdlg" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><h2 id="mt">Meadow gallery</h2><p class="note">Each meadow holds 400 flowers. Tap one to see it in full.</p><div class="gal" id="gal"></div><div class="acts"><button id="mback">&lt; Garden</button><button data-close>Close</button></div></div></div>
+<div class="dlg" id="sdlg" role="dialog" aria-modal="true" aria-labelledby="stt"><div class="card set">
+  <div class="sethd"><h2 id="stt">Settings</h2><button data-close>Done</button></div>
+  <details class="sec" name="set"><summary>Daily goal<span class="v" id="sumGoal"></span></summary><div class="sbody">
+    <div class="gin"><input id="gin" type="number" inputmode="numeric" min="1" max="100000" aria-label="Daily goal"><span>a day</span></div>
+    <div class="seg" id="gpre" style="margin-top:8px"><button data-g="33">33</button><button data-g="100">100</button><button data-g="300">300</button><button data-g="1000">1,000</button></div>
+  </div></details>
+  <details class="sec" name="set"><summary>Zikir list<span class="v" id="sumZik"></span></summary><div class="sbody">
+    <p class="note">Tick your favourites to show them in the top row. Hidden zikir keep their counts and flowers.</p>
+    <div class="sh" id="shows"></div>
+    <h4>Add your own zikir</h4>
+    <form class="cf" id="cform" novalidate>
+      <label>Rumi (required)<input type="text" id="cfEn" maxlength="70" placeholder="e.g. Ya Hayyu Ya Qayyum" autocomplete="off"></label>
+      <label>Arabic (optional)<input type="text" id="cfAr" maxlength="70" dir="rtl" autocomplete="off"></label>
+      <label>Translation (optional)<input type="text" id="cfM" maxlength="100" autocomplete="off"></label>
+      <div><div style="font:600 14px Nunito,sans-serif;margin-bottom:4px">Flower colour</div><div class="sw" id="cfCol"></div></div>
+      <p class="err" id="cfErr" role="alert"></p>
+      <div class="seg"><button type="submit">Add zikir</button></div>
+    </form>
+  </div></details>
+  <details class="sec" name="set"><summary>Tasbih counter<span class="v" id="sumTas"></span></summary><div class="sbody">
+    <div class="seg" id="tmode"><button data-t="0">Off</button><button data-t="1">Sets of 33</button><button data-t="2">After prayer</button></div>
+    <p class="note">After prayer runs 33 Subhanallah, 33 Alhamdulillah, then 34 Allahu Akbar, moving on by itself.</p>
+  </div></details>
+  <details class="sec" name="set"><summary>Season and sound<span class="v" id="sumLook"></span></summary><div class="sbody">
+    <h4>Season</h4>
+    <div class="seg" id="seas"><button data-s="spring">Spring</button><button data-s="summer">Summer</button><button data-s="autumn">Autumn</button><button data-s="winter">Winter</button></div>
+    <h4>Sound</h4>
+    <div class="seg"><button id="snd"></button></div>
+  </div></details>
+  <details class="sec" name="set"><summary>Special days<span class="v" id="sumSpec"></span></summary><div class="sbody">
+    <div id="rinfo"></div>
+    <p class="note">Dates are calculated and may shift by a day with local moon sighting.</p>
+    <h4>Moon sighting</h4>
+    <p class="note">If your local Islamic dates are a day off from the calculation, adjust them here.</p>
+    <div class="seg" id="hadj"><button data-h="-1">−1 day</button><button data-h="0">As calculated</button><button data-h="1">+1 day</button></div>
+  </div></details>
+  <details class="sec" name="set"><summary>Backup<span class="v" id="sumBk"></span></summary><div class="sbody">
+    <p class="note">Save your counts, flowers, meadows and settings to a file. Keep it somewhere safe, like Files or iCloud Drive, or send it to yourself.</p>
+    <div class="seg" style="margin-top:10px"><button id="bkSave">Save a backup</button></div>
+    <h4>Restore</h4>
+    <p class="note">Bring back a backup on this device or a new one. It replaces what is here now, and you will be asked to confirm first.</p>
+    <div class="seg" style="margin-top:10px"><button id="bkLoad">Restore from a backup…</button></div>
+    <input type="file" id="bkFile" accept=".json,application/json" hidden>
+  </div></details>
+  <details class="sec" name="set"><summary>Start over<span class="v"></span></summary><div class="sbody">
+    <p class="note">Clears every count, flower, streak and special flower on this device, and your Meadow gallery too. Your own zikir and settings stay. You will be asked to confirm.</p>
+    <div class="seg" style="margin-top:10px"><button class="warn" id="rst">Reset meadow…</button></div>
+  </div></details>
+  <div class="foot"></div>
 </div></div>
-<div class="dlg" id="rdlg" role="dialog" aria-modal="true" aria-labelledby="rt"><div class="card"><h2 id="rt">Start a new meadow?</h2><p>This clears every count, flower, streak and milestone on this device. Your own zikir stay in the list. It can't be undone.</p><div class="acts"><button data-close>Keep my garden</button><button class="warn" id="ryes">Clear everything</button></div></div></div>
+<div class="dlg" id="rdlg" role="dialog" aria-modal="true" aria-labelledby="rt"><div class="card"><h2 id="rt">Start a new meadow?</h2><p>This clears every count, flower, special flower, streak and milestone on this device, and every meadow in your gallery. Your own zikir stay in the list. It can't be undone.</p><div class="acts"><button data-close>Keep my garden</button><button class="warn" id="ryes">Clear everything</button></div></div></div>
+<div class="dlg" id="bdlg" role="dialog" aria-modal="true" aria-labelledby="bt"><div class="card"><h2 id="bt">Restore this backup?</h2><p id="bmsg"></p><div class="acts"><button data-close>Cancel</button><button class="warn" id="byes">Restore</button></div></div></div>
 <div class="dlg" id="ddlg" role="dialog" aria-modal="true" aria-labelledby="dtt"><div class="card"><h2 id="dtt">Remove this zikir?</h2><p id="dmsg"></p><div class="acts"><button data-close>Keep it</button><button class="warn" id="dyes">Remove</button></div></div></div>
 <script>
 {
@@ -181,14 +248,20 @@ const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Strin
 const today=()=>ds(new Date());
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={cc:{},cu:[],cn:0,show:null,f:[],sel:1,snd:true,day:today(),td:0,goal:100,streak:0,lg:'',best:0,tm:0,tn:0,sets:0,ap:0,sea:'spring'};
+let S={cc:{},cu:[],cn:0,show:null,f:[],sel:1,snd:true,day:today(),td:0,goal:100,streak:0,lg:'',best:0,tm:0,tn:0,sets:0,ap:0,sea:'spring',rm:{},mf:[],hadj:0,dc:{},gl:[],fc:{},fr:[],seen:{},done:[]};
+const DEF=JSON.stringify(S); // the starting values, used when restoring a backup
 try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object'){if(Array.isArray(r.c)){r.cc={};r.c.forEach((v,i)=>r.cc[i]=v);delete r.c}S=Object.assign(S,r)}}catch(e){}
+const PG=400; // flowers in one meadow
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const shade=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*.72).toString(16).padStart(2,'0')).join('');
 let DM=new Map();
 function refreshD(){DM=new Map();D.forEach((d,i)=>DM.set(i,Object.assign({id:i},d)));
  S.cu.forEach(u=>DM.set(u.id,{id:u.id,ar:u.ar||'',en:u.en,sn:u.en.length>18?u.en.slice(0,17)+'…':u.en,m:u.m||'',fl:'Wildflower',dot:u.col,pal:{p:u.col,c:'#ffe36e',d:shade(u.col)},sh:CSH,del:!!u.del,custom:true}))}
 refreshD();
+if(!Array.isArray(S.done))S.done=[];while(S.done.length<Math.floor(S.f.length/PG))S.done.push('');
+let view=null,autoV=false; // which meadow is shown (null = the one growing now)
+const meadows=()=>Math.floor(S.f.length/PG)+1;
+const vp=()=>view===null?meadows()-1:view;
 const get=id=>DM.get(id)||DM.get(0);
 const all=()=>[...DM.values()].filter(d=>!d.del);
 const visible=()=>{const v=all().filter(d=>!S.show||S.show.includes(d.id));return v.length?v:all()};
@@ -201,6 +274,29 @@ const fmt=n=>n.toLocaleString();
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const newDay=()=>{if(S.day!==today()){S.day=today();S.td=0}};
 const pid=v=>/^c/.test(v)?v:+v;
+/* ---------- Ramadan ---------- */
+const RAM=1000; // zikir during Ramadan for each moonflower
+const HF=(()=>{try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'});return f.resolvedOptions().calendar==='islamic-umalqura'?f:null}catch(e){return null}})();
+const hcache=new Map();
+function hijri(off=0){if(!HF)return null;const hk=today()+'|'+(S.hadj||0)+'|'+off;if(hcache.has(hk))return hcache.get(hk);if(hcache.size>900)hcache.clear();const r=hijri2(off);hcache.set(hk,r);return r}
+function hijri2(off){const d=new Date();d.setDate(d.getDate()+(S.hadj||0)+off);const o={};HF.formatToParts(d).forEach(x=>o[x.type]=parseInt(x.value,10));return o.month?o:null}
+const hm=(m,a,b)=>{const h=hijri();return !!(h&&h.month===m&&h.day>=a&&h.day<=b)};
+const ramadan=()=>hm(9,1,30);
+const qadr=()=>hm(9,21,30);            // last ten nights
+const eidFitr=()=>hm(10,1,3);
+const eidAdha=()=>hm(12,10,13);
+const eid=()=>eidFitr()||eidAdha();
+const dhul=()=>hm(12,1,10);             // first ten days of Dhul Hijjah
+const friday=()=>new Date().getDay()===5;
+const ryear=()=>{const h=hijri();return h?h.year:0};
+const longDate=i=>{const d=new Date();d.setDate(d.getDate()+i);return d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
+function nextH(m,d){for(let i=1;i<400;i++){const h=hijri(i);if(h&&h.month===m&&h.day===d){const t=new Date();t.setDate(t.getDate()+i);return{y:h.year,d:longDate(i),s:t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),i}}}return null}
+const nextRamadan=()=>nextH(9,1);
+/* special flowers: name, counter in S, list in S, how many per flower, when active, which zikir count */
+const EXF=[
+ {name:'moonflower',when:'Ramadan',c:'rm',k:'mf',every:RAM,on:()=>ramadan(),key:()=>ryear(),counts:()=>true,cols:['#fff8e1','#ffd36e','#fffbd0']},
+ {name:'golden lily',when:'Dhul Hijjah 1 to 10',c:'dc',k:'gl',every:1000,on:()=>dhul(),key:()=>ryear(),counts:()=>true,cols:['#f5c542','#fff3c4','#ffe08a']},
+ {name:'Friday rose',when:'Fridays',c:'fc',k:'fr',every:1000,on:()=>friday(),key:()=>today(),counts:id=>id===6,cols:['#f4fff8','#3fbf7f','#c9e8d4']}];
 if(!DM.has(S.sel)||get(S.sel).del)S.sel=visible()[0].id;
 
 /* ---------- canvas ---------- */
@@ -228,7 +324,34 @@ function flowerPos(i){let k=0;for(;;){const a=hash(i*7919+k*131+17),b=hash(i*104
  if(k<12&&((x-W*.7)/24)**2+((y-pondY())/9)**2<1)continue;
  return{x:Math.round(x),y:Math.round(y)}}}
 function drawFlower(c,d,x,y,pal){const f=get(d),sh=f.sh,w=sh[0].length;const p=Object.assign({g:pal.stem,l:pal.leaf},f.pal);spr(c,STEM,x-2,y-4,p);spr(c,sh,x-Math.floor(w/2),y-4-sh.length,p)}
-function buildStatic(){
+const MOON=['..w...w..','.wwwgwww.','wwwgggwww','wwggyggww','wwwgggwww','.wwwgwww.','..w...w..'];
+const MSTEM=['....s....','...ls....','....sl...','....s....','...ls....','....s....'];
+const moons=()=>S.mf;
+const lilies=()=>S.gl;
+const roses=()=>S.fr;
+const lilyPos=i=>flowerPos(12000+i*7),rosePos=i=>flowerPos(15000+i*7);
+const LILY=['p..p..p','.p.p.p.','..ppp..','.pcccp.','..ppp..'],LSTEM=['...s...','..ls...','...sl..','...s...','..ls...'];
+const ROSE=['.ppp.','pcpdp','ppcpp','dpppd','.ddd.'];
+function drawLily(c,x,y,p){const pal={p:'#ffc21a',c:'#fffbe6',s:p.stem,l:p.leaf};spr(c,LSTEM,x-3,y-5,pal);spr(c,LILY,x-3,y-10,pal)}
+function drawRose(c,x,y,p){const pal={p:'#f4fff8',c:'#3fbf7f',d:'#c9e8d4',g:p.stem,l:p.leaf};spr(c,STEM,x-2,y-4,pal);spr(c,ROSE,x-2,y-9,pal)}
+function shootingStars(p,tt){for(let i=0;i<3;i++){const per=2.4+i*.9,t=tt+i*1.1,cyc=Math.floor(t/per),ph=(t%per)/per;if(ph>.45)continue;const k=ph/.45;
+ const x=W*(.3+.6*hash(i*13+cyc*7))-k*32,y=4+hash(i*7+cyc*11)*(HY*.45)+k*14;
+ for(let j=0;j<8;j++){cx.globalAlpha=(1-j/8)*(p.night?1:.55);px(cx,x+j*2,y-j,1,1,'#fffbe0')}cx.globalAlpha=1}}
+function fireworks(tt){const cols=['#ff6b6b','#ffe066','#74c0fc','#b197fc','#8ce99a'];for(let i=0;i<4;i++){const per=2.2,t=tt+i*.55,cyc=Math.floor(t/per),ph=(t%per)/per;if(ph>.8)continue;const k=ph/.8;
+ const fx=W*(.15+.7*hash(cyc*31+i)),fy=8+hash(cyc*17+i*3)*(HY*.5),r=2+k*12;cx.globalAlpha=1-k*.7;
+ for(let a=0;a<16;a++){const g=a/16*Math.PI*2;px(cx,fx+Math.cos(g)*r*.55,fy+Math.sin(g)*r*.55+k*k*3,1,1,'#fff6d0');px(cx,fx+Math.cos(g)*r,fy+Math.sin(g)*r+k*k*3,1,1,cols[(cyc+i+a%2)%5])}cx.globalAlpha=1}}
+function bunting(p){const y0=Math.max(6,Math.round(HY*.16)),cols=['#ff6b6b','#ffe066','#2bb3a3','#b197fc','#ffffff'];
+ for(let x=0;x<W;x++)px(cx,x,y0+Math.round(Math.sin(Math.PI*x/W)*8),1,1,p.night?'#9a8a66':'#6b4e33');
+ for(let x=4,i=0;x<W-3;x+=9,i++){const y=y0+Math.round(Math.sin(Math.PI*x/W)*8)+1;spr(cx,['fff','.f.'],x,y,{f:cols[i%5]})}}
+const moonPos=i=>flowerPos(9000+i*7);
+function drawMoon(c,x,y,p){const pal={w:'#fff8e1',g:'#ffd36e',y:'#fffbd0',s:p.stem,l:p.leaf};spr(c,MSTEM,x-4,y-6,pal);spr(c,MOON,x-4,y-13,pal)}
+function lanterns(p,tt){const y0=Math.max(6,Math.round(HY*.16)),cols=['#d6453d','#2bb3a3','#e0a020'];
+ for(let x=0;x<W;x++)px(cx,x,y0+Math.round(Math.sin(Math.PI*x/W)*8),1,1,p.night?'#9a8a66':'#6b4e33');
+ for(let i=1;i<6;i++){const x=Math.round(W*i/6)+Math.round(Math.sin(tt*1.4+i)),ry=y0+Math.round(Math.sin(Math.PI*i/6)*8);
+  px(cx,x+1,ry,1,3,p.night?'#9a8a66':'#6b4e33');
+  if(p.night){cx.globalAlpha=.42+.08*Math.sin(tt*3+i);disc(cx,x+1,ry+6,3,'#ffb347');cx.globalAlpha=1}
+  spr(cx,['.h.','fLf','fLf','fLf','.f.'],x,ry+3,{h:'#3a2a1a',f:cols[i%3],L:'#ffe58a'})}}
+function buildStatic(k=vp()){
  const p=P();st.width=W;st.height=H;const c=sx;
  const bh=Math.ceil(HY/4);p.sky.forEach((col,i)=>px(c,0,i*bh,W,bh+1,col));
  if(p.night){disc(c,W-22,14,6,'#f4f0d0');disc(c,W-19,12,6,p.sky[0])}else if(S.sea==='winter'){disc(c,W-22,14,6,'#fff6d8')}else{const r=S.sea==='summer'?8:7;disc(c,W-22,14,r,'#ffe98a');disc(c,W-22,14,r-2,'#fff3b8')}
@@ -242,8 +365,11 @@ function buildStatic(){
  if(has(2000)){const tx=Math.round(W*.16),ty=HY+10;oval(c,tx,ty+1,9,2,p.gs);px(c,tx-1,ty-12,3,13,p.trunk);px(c,tx-3,ty-9,2,1,p.trunk);disc(c,tx-5,ty-16,6,p.leafT);disc(c,tx+5,ty-17,6,p.leafT);disc(c,tx,ty-22,7,p.leafT);disc(c,tx-2,ty-21,3,p.tl||p.gl);if(S.sea==='winter'){px(c,tx-9,ty-22,7,1,'#fff');px(c,tx-4,ty-29,9,1,'#fff');px(c,tx+2,ty-23,8,1,'#fff')}}
  if(has(7000)){const tx=Math.round(W*.88),ty=HY+12;oval(c,tx,ty+1,6,2,p.gs);for(let i=0;i<20;i++)px(c,tx+Math.round(Math.sin(i*.12)*3),ty-i,2,1,p.trunk);const top={x:tx+Math.round(Math.sin(2.3)*3),y:ty-21};[[-1,-.2],[1,-.2],[-1,.4],[1,.4],[-.5,-.8],[.5,-.8]].forEach(([dx,dy])=>{for(let k=1;k<9;k++)px(c,top.x+dx*k,top.y+dy*k+(k*k)/12,2,1,p.night?'#3a6a36':S.sea==='winter'?'#6f9a74':'#4f9a3a')});px(c,top.x-1,top.y+1,4,2,'#c07a2c')}
  if(has(3000)){const py=pondY(),pxx=Math.round(W*.7);oval(c,pxx,py,20,6,p.gs);oval(c,pxx,py,18,5,p.water);px(c,pxx-9,py-2,6,1,p.wl);px(c,pxx+4,py+1,4,1,p.wl);disc(c,pxx+10,py-1,1,'#5aa84a');px(c,pxx+10,py-2,1,1,'#ff9ec7')}
- const fl=S.f.map((d,i)=>({d,...flowerPos(i)})).sort((a,b)=>a.y-b.y);
+ const fl=S.f.slice(k*PG,(k+1)*PG).map((d,i)=>({d,...flowerPos(i)})).sort((a,b)=>a.y-b.y);
  fl.forEach(f=>drawFlower(c,f.d,f.x,f.y,p));
+ moons().map((y,i)=>moonPos(i)).sort((a,b)=>a.y-b.y).forEach(m=>drawMoon(c,m.x,m.y,p));
+ lilies().map((y,i)=>lilyPos(i)).sort((a,b)=>a.y-b.y).forEach(m=>drawLily(c,m.x,m.y,p));
+ roses().map((y,i)=>rosePos(i)).sort((a,b)=>a.y-b.y).forEach(m=>drawRose(c,m.x,m.y,p));
  const q=patch();oval(c,q.x,q.y,12,4,p.soil2);oval(c,q.x,q.y-1,11,3,p.soil);
  dirty=false;
 }
@@ -272,6 +398,15 @@ function frame(t){
  for(let i=0;i<nb;i++){const a=tt*(.35+hash(i+9)*.3)+i*2.1;const x=W*.5+Math.sin(a)*W*.42*hash(i+3)+Math.sin(a*2.3)*8,y=HY+4+((Math.cos(a*.8)+1)/2)*(H-HY-24)-6;const cols=['#ff9f43','#ff6fae','#ffe66d','#9be7ff','#c7a3ff'];spr(cx,Math.floor(tt*8+i)%2?['o.o','.b.','o.o']:['.o.','.b.','.o.'],x,y,{o:cols[i%5],b:'#3a2a1a'})}
  if(has(15000)){for(let i=0;i<14;i++){const x=hash(i+70)*W+Math.sin(tt+i)*4,y=HY+hash(i+90)*(H-HY-8)+Math.cos(tt*.7+i)*3;if(Math.sin(tt*2+i*1.7)>(p.night?-.3:.5))px(cx,x,y,1,1,'#fff27a')}}
  weather(tt);
+ if(eid())bunting(p);else if(ramadan())lanterns(p,tt);
+ if(qadr())shootingStars(p,tt);
+ if(eid())fireworks(tt);
+ // Special flowers glow brightly in their own season, softly on Fridays, and rest on other days
+ const glow=(x,y,r,col,g,i)=>{if(!g)return;cx.globalCompositeOperation='lighter';cx.globalAlpha=((p.night?.3:.14)+.1*Math.sin(tt*2+i))*g;disc(cx,x,y,r,col);cx.globalAlpha=1;cx.globalCompositeOperation='source-over'};
+ const soft=friday()?.5:0;
+ moons().forEach((y,i)=>{const m=moonPos(i);glow(m.x,m.y-10,6,'#ffe9a0',ramadan()?1:soft,i)});
+ lilies().forEach((y,i)=>{const m=lilyPos(i);glow(m.x,m.y-8,5,'#ffd84a',dhul()?1:soft,i)});
+ roses().forEach((y,i)=>{const m=rosePos(i);glow(m.x,m.y-7,4,'#d8ffe8',soft,i)});
  const q=patch(),d=get(S.sel),n=cnt(S.sel)%100,g=GROW[stage4(n)],pal={b:p.soil2,g:p.stem,l:p.leaf,p:d.pal.p};
  if(n>=90&&!RM.matches){cx.globalAlpha=.25+.15*Math.sin(tt*5);disc(cx,q.x,q.y-9,8,'#fff6b0');cx.globalAlpha=1}
  spr(cx,g,q.x-g[0].length,q.y-2-g.length*2,pal,2);
@@ -301,6 +436,7 @@ const target=()=>S.tm===2?AP[S.ap][1]:33;
 const nm=d=>d.sn||d.en;
 function fit(){const dt=$('dt');let k=1;dt.style.setProperty('--k',k);while(k>.7&&dt.scrollHeight>dt.clientHeight+1){k-=.05;dt.style.setProperty('--k',k)}}
 let lastSel=null,lastChips='';
+function exLine(){for(const e of EXF){if(!e.on())continue;if(e.k==='fr'&&S.sel!==6)return'Friday: Salawat grows roses';const n=(S[e.c][e.key()]||0)%e.every;return `${e.name[0].toUpperCase()+e.name.slice(1)} ${fmt(n)} / ${fmt(e.every)}`}return''}
 function render(){
  newDay();
  const d=get(S.sel),n=cnt(S.sel);
@@ -314,7 +450,7 @@ function render(){
  const b=$('bar');b.style.width=(n%100)+'%';b.style.background=d.dot;
  $('nextF').textContent=`${100-n%100} more for a ${d.fl.toLowerCase()}`;
  const tot=total(),m=MS.find(x=>x[0]>tot);
- $('nextM').textContent=m?`${m[1].replace(/^An? (.)/,(x,c)=>c.toUpperCase())} at ${fmt(m[0])}`:`Butterfly every 1,000`;
+ $('nextM').textContent=exLine()||(m?`${m[1].replace(/^An? (.)/,(x,c)=>c.toUpperCase())} at ${fmt(m[0])}`:`Butterfly every 1,000`);
  const sk=streak();
  $('today').textContent=`${fmt(S.td)} / ${fmt(S.goal)} today${sk>1?' · '+sk+'-day streak':''}`;
  $('gbar').style.width=Math.min(100,S.td/S.goal*100)+'%';
@@ -325,6 +461,8 @@ function render(){
 }
 let fw=0;const pro=new ResizeObserver(()=>{const w=$('dt').clientWidth;if(w!==fw){fw=w;fit()}});pro.observe($('dt'));
 function tap(){
+ if(view!==null&&!autoV){view=null;dirty=true;navUI();toast('Back to your meadow','Tap again to count');return}
+ if(view!==null){view=null;autoV=false;dirty=true;$('bloom').classList.remove('on')}
  newDay();
  const before=total();S.cc[S.sel]=cnt(S.sel)+1;S.td++;
  const d=get(S.sel),n=cnt(S.sel),q=patch();
@@ -332,45 +470,100 @@ function tap(){
  const c=$('count');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),90);
  burst(q.x,q.y-6,[P().leaf],1);
  tone(660,.06,.025);buzz(8);
- if(n%100===0){S.f.push(S.sel);dirty=true;const fp=flowerPos(S.f.length-1);burst(fp.x,fp.y-6,[d.pal.p,'#fff6b0',d.pal.c],18);burst(q.x,q.y-8,[d.pal.p,'#fff6b0'],12);chime();toast(`A ${d.fl.toLowerCase()} opened`,`${fmt(n)} × ${nm(d)} · flower #${S.f.length} in your meadow`)}
+ if(n%100===0){S.f.push(S.sel);dirty=true;const fp=flowerPos((S.f.length-1)%PG);burst(fp.x,fp.y-6,[d.pal.p,'#fff6b0',d.pal.c],18);burst(q.x,q.y-8,[d.pal.p,'#fff6b0'],12);chime();toast(`A ${d.fl.toLowerCase()} opened`,`${fmt(n)} × ${nm(d)} · flower #${S.f.length} in your meadow`);
+  if(S.f.length%PG===0)fullBloom()}
  const tot=before+1;
  if(tot%1000===0){dirty=true;const m=MS.find(x=>x[0]===tot);setTimeout(chime,350);toast(m?`${m[1]} ${m[2]}`:`Another butterfly arrives`,`${fmt(tot)} dhikr in all. MashaAllah!`)}
- if(S.td===S.goal){S.streak=S.lg===yday()?S.streak+1:S.lg===today()?S.streak:1;S.lg=today();S.best=Math.max(S.best,S.streak);setTimeout(chime,200);toast('Daily goal reached!',`${fmt(S.goal)} today${S.streak>1?' · '+S.streak+'-day streak':''}. May Allah accept it.`)}
+ checkGoal();
+ let won=null;
+ EXF.forEach(e=>{if(!e.on()||!e.counts(S.sel))return;const y=e.key();S[e.c][y]=(S[e.c][y]||0)+1;if(S[e.c][y]%e.every===0){S[e.k].push(y);dirty=true;won=e;const pos=e.k==='mf'?moonPos:e.k==='gl'?lilyPos:rosePos,mp=pos(S[e.k].length-1);burst(mp.x,mp.y-10,e.cols,30);setTimeout(chime,500)}});
  if(S.tm){S.tn++;if(S.tn>=target()){S.tn=0;buzz([40,60,40]);
   if(S.tm===1){S.sets++;ding();toast(`Set ${S.sets} complete`,`33 × ${nm(d)}`)}
-  else if(S.ap<2){S.ap++;S.sel=AP[S.ap][0];ding();toast(`${d.en} done`,`Now ${AP[S.ap][1]} × ${get(S.sel).en}`)}
-  else{S.ap=0;S.sel=0;chime();toast('Tasbih complete','33 · 33 · 34. May Allah accept it.')}}}
- save();render();
+  else if(S.ap<2){S.ap++;S.apc=false;S.sel=AP[S.ap][0];ding();toast(`${d.en} done`,`Now ${AP[S.ap][1]} × ${get(S.sel).en}`)}
+  else{S.ap=0;S.sel=0;S.apc=true;chime();toast('Tasbih complete','33 · 33 · 34. May Allah accept it.')}}}
+ if(won)toast(`A ${won.name} bloomed`,won.k==='mf'?`Ramadan only · ${fmt(S.rm[ryear()])} zikir this Ramadan. Ramadan Mubarak!`:won.k==='gl'?`Dhul Hijjah only · ${fmt(S.dc[ryear()])} zikir in the best ten days.`:`Fridays only · ${fmt(S.fc[today()])} Salawat today. Jumu'ah Mubarak!`);
+ save();render();navUI();
 }
-function undo(){if(S.tm&&S.tn>0)S.tn--;else if(S.tm===1&&S.sets>0){S.sets--;S.tn=32}else if(S.tm===2&&S.ap>0){S.ap--;S.sel=AP[S.ap][0];S.tn=AP[S.ap][1]-1}
- const j=S.sel;if(!cnt(j)){render();return}if(cnt(j)%100===0){const k=S.f.lastIndexOf(j);if(k>-1)S.f.splice(k,1);dirty=true}if(total()%1000===0)dirty=true;S.cc[j]=cnt(j)-1;if(S.td>0)S.td--;save();render()}
+function fullBloom(){const k=S.f.length/PG-1;S.done[k]=today();view=k;autoV=true;dirty=true;
+ const b=$('bloom');b.innerHTML=`✿ Full bloom ✿<small>Meadow ${k+1} is complete: ${fmt(PG)} flowers. It is saved in your Garden gallery, and a fresh meadow begins with your next tap.</small>`;b.classList.add('on');
+ setTimeout(()=>{chime();buzz([40,60,40,60,80])},700);for(let i=0;i<6;i++)setTimeout(()=>burst(hash(i+5)*W,HY+hash(i+8)*(H-HY-10),['#ffe66d','#fff6b0','#ff9ec7','#9be7ff'],22),i*180);
+ clearTimeout(bloomT);bloomT=setTimeout(()=>b.classList.remove('on'),6500)}
+let bloomT=0;
+function navUI(){const n=meadows(),k=vp(),nv=$('mnav');nv.hidden=n<2;if(n<2)return;
+ $('mlab').textContent=k===n-1?`Meadow ${k+1} · ${S.f.length%PG} / ${PG}`:`Meadow ${k+1} of ${n} · full ✿`;
+ $('mprev').disabled=k===0;$('mnext').disabled=k===n-1}
+const showMeadow=k=>{const n=meadows();k=Math.max(0,Math.min(n-1,k));view=k===n-1?null:k;autoV=false;$('bloom').classList.remove('on');dirty=true;navUI()};
+$('mnav').addEventListener('pointerdown',e=>e.stopPropagation());
+$('mnav').addEventListener('keydown',e=>e.stopPropagation());
+$('mprev').onclick=()=>showMeadow(vp()-1);$('mnext').onclick=()=>showMeadow(vp()+1);
+function checkGoal(){if(S.td<S.goal||S.lg===today())return;S.streak=S.lg===yday()?S.streak+1:1;S.lg=today();S.best=Math.max(S.best,S.streak);setTimeout(chime,200);toast('Daily goal reached!',`${fmt(S.goal)} today${S.streak>1?' · '+S.streak+'-day streak':''}. May Allah accept it.`)}
+function undo(){
+ let j=S.sel,ts=null;
+ if(S.tm&&S.tn>0)ts=()=>S.tn--;
+ else if(S.tm===1&&S.sets>0)ts=()=>{S.sets--;S.tn=32};
+ else if(S.tm===2&&S.ap>0){j=AP[S.ap-1][0];ts=()=>{S.ap--;S.sel=j;S.tn=AP[S.ap][1]-1}}
+ else if(S.tm===2&&S.apc){j=AP[2][0];ts=()=>{S.apc=false;S.ap=2;S.sel=j;S.tn=AP[2][1]-1}}
+ if(!cnt(j)){render();return}
+ if(ts)ts();
+ if(cnt(j)%100===0){const k=S.f.lastIndexOf(j),L=S.f.length;if(k>-1){const start=Math.floor((L-1)/PG)*PG;
+  if(k>=start)S.f.splice(k,1);else{S.f[k]=S.f[L-1];S.f.pop()}} // a flower in an older meadow: fill its spot so that meadow keeps its shape
+  dirty=true}if(total()%1000===0)dirty=true;S.cc[j]=cnt(j)-1;if(S.td>0)S.td--;
+ if(S.done.length>Math.floor(S.f.length/PG)){S.done.length=Math.floor(S.f.length/PG);view=null;autoV=false;$('bloom').classList.remove('on');dirty=true}
+ EXF.forEach(e=>{if(!e.on()||!e.counts(j))return;const y=e.key();if(S[e.c][y]>0){if(S[e.c][y]%e.every===0){const k=S[e.k].lastIndexOf(y);if(k>-1){S[e.k].splice(k,1);dirty=true}}S[e.c][y]--}});
+ save();render();navUI()}
 stage.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();tap()});
 stage.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)tap()}});
-function select(id){if(id===S.sel)return;S.sel=id;if(S.tm===2){S.tm=1;S.tn=0;toast('Switched to sets of 33','After-prayer tasbih paused')}else if(S.tm===1)S.tn=0;save();render()}
+function select(id){if(id===S.sel)return;S.sel=id;S.apc=false;if(S.tm===2){S.tm=1;S.tn=0;toast('Switched to sets of 33','After-prayer tasbih paused')}else if(S.tm===1)S.tn=0;save();render()}
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;select(pid(b.dataset.i));b.scrollIntoView({inline:'nearest',block:'nearest'})});
 $('undo').onclick=undo;
-$('trs').onclick=()=>{S.tn=0;S.sets=0;if(S.tm===2){S.ap=0;S.sel=0}save();render()};
+$('trs').onclick=()=>{S.apc=false;S.tn=0;S.sets=0;if(S.tm===2){S.ap=0;S.sel=0}save();render()};
 const open=(id,on)=>$(id).classList.toggle('on',on);
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>open(b.closest('.dlg').id,false));
 $('garden').onclick=()=>{
  const tot=total(),g=$('gbody');
- const per=[...DM.values()].filter(d=>!d.del||cnt(d.id)).map(d=>`<div class="row"><span><b style="color:${esc(d.pal.d)}">■</b> ${esc(nm(d))}</span><span>${fmt(cnt(d.id))} · ${S.f.filter(x=>x===d.id).length} ${esc(d.fl.toLowerCase())}</span></div>`).join('');
+ const per=[...DM.values()].filter(d=>!d.del||cnt(d.id)).map(d=>`<div class="row zr"><div><b style="color:${esc(d.pal.d)}">■</b>${esc([5,6,10].includes(d.id)?d.sn:d.en)}</div><div class="zs">${fmt(cnt(d.id))} zikir · ${S.f.filter(x=>x===d.id).length} ${esc(d.fl.toLowerCase())}</div></div>`).join('');
  const ms=MS.map(m=>`<div class="row ${tot>=m[0]?'':'lock'}"><span>${tot>=m[0]?'✓':'·'} ${m[1]}</span><span>${fmt(m[0])}</span></div>`).join('');
- g.innerHTML=`<p><b>${fmt(tot)}</b> dhikr · <b>${S.f.length}</b> flowers · <b>${fmt(S.td)}</b> today</p><p>Daily goal ${fmt(S.goal)} · streak <b>${streak()}</b> day${streak()===1?'':'s'} · best ${S.best}</p><h3>Flowers by zikir</h3>${per}<h3>Milestones</h3>${ms}<p class="note">Every 100 of one zikir opens its flower. Every 1,000 in total brings a butterfly. Counts are kept in this browser on this device.</p>`;
+ g.innerHTML=`<p><b>${fmt(tot)}</b> dhikr · <b>${S.f.length}</b> flowers · <b>${fmt(S.td)}</b> today</p><p>Daily goal ${fmt(S.goal)} · streak <b>${streak()}</b> day${streak()===1?'':'s'} · best ${S.best}</p><h3>Flowers by zikir</h3>${per}<h3>Special flowers</h3>${ramRows()}<h3>Milestones</h3>${ms}<p class="note">Every 100 of one zikir opens its flower. Every 1,000 in total brings a butterfly. Counts are kept in this browser on this device.</p><button class="glink" id="gopen">Meadow gallery ›</button>`;
+ $('gopen').onclick=openGallery;
  open('gdlg',true)};
+function openGallery(){const n=meadows(),gal=$('gal');gal.innerHTML='';
+ for(let k=n-1;k>=0;k--){buildStatic(k);const c=document.createElement('canvas');c.width=st.width;c.height=st.height;c.getContext('2d').drawImage(st,0,0);
+  const b=document.createElement('button');b.append(c);const d=S.done[k];
+  b.insertAdjacentHTML('beforeend',k===n-1?`<b>Meadow ${k+1}</b><br>Growing · ${S.f.length%PG} / ${PG} flowers`:`<b>Meadow ${k+1}</b> ✿ full bloom<br>${d?'Finished '+new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'Finished earlier'}`);
+  b.onclick=()=>{open('mdlg',false);open('gdlg',false);showMeadow(k)};gal.append(b)}
+ dirty=true;open('gdlg',false);open('mdlg',true)}
+$('mback').onclick=()=>{open('mdlg',false);$('garden').click()};
+function ramRows(){
+ const rows=[];
+ Object.keys(S.rm).filter(y=>S.rm[y]>0).sort((a,b)=>b-a).forEach(y=>rows.push(`<div class="row"><span>Ramadan ${esc(y)} AH</span><span>${fmt(S.rm[y])} · ${S.mf.filter(x=>String(x)===y).length} moonflowers</span></div>`));
+ Object.keys(S.dc).filter(y=>S.dc[y]>0).sort((a,b)=>b-a).forEach(y=>rows.push(`<div class="row"><span>Dhul Hijjah ${esc(y)} AH</span><span>${fmt(S.dc[y])} · ${S.gl.filter(x=>String(x)===y).length} golden lilies</span></div>`));
+ const fd=Object.keys(S.fc).filter(d=>S.fc[d]>0);
+ if(fd.length)rows.push(`<div class="row"><span>Fridays (${fd.length})</span><span>${fmt(fd.reduce((a,d)=>a+S.fc[d],0))} Salawat · ${S.fr.length} Friday roses</span></div>`);
+ return (rows.join('')||'<p>No special flowers yet.</p>')+`<p class="note">Moonflowers bloom only in Ramadan (every ${fmt(RAM)} zikir), golden lilies only in the first ten days of Dhul Hijjah (every 1,000 zikir), and Friday roses only on Fridays (every 1,000 Salawat). Any zikir counts, except Friday roses, which count Salawat.</p>`}
 let cfCol=COLS[0],delId=null;
 function syncSet(){
  $('gin').value=S.goal;
  document.querySelectorAll('#gpre button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===S.goal));
  document.querySelectorAll('#tmode button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===S.tm));
  document.querySelectorAll('#seas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.sea));
+ const ev=[['Ramadan',ramadan(),nextH(9,1),'lanterns, and a moonflower for every 1,000 zikir'],['Last 10 nights',qadr(),nextH(9,21),'shooting stars'],['Eid al-Fitr',eidFitr(),nextH(10,1),'fireworks and bunting'],['Dhul Hijjah 1 to 10',dhul(),nextH(12,1),'a golden lily for every 1,000 zikir'],['Eid al-Adha',eidAdha(),nextH(12,10),'fireworks and bunting']];
+ $('rinfo').innerHTML=HF?ev.map(([n,now,nx,what])=>`<div class="row"><span><b>${n}</b><br><span class="note">${what}</span></span><span>${now?'Now':nx?esc(nx.s):''}</span></div>`).join('')+`<div class="row"><span><b>Every Friday</b><br><span class="note">a Friday rose for every 1,000 Salawat</span></span><span>${new Date().getDay()===5?'Today':'Fridays'}</span></div>`:'<p class="note">Your browser cannot read the Islamic calendar, so special days cannot start by themselves.</p>';
+ $('sumGoal').textContent=`${fmt(S.goal)} a day`;
+ $('sumZik').textContent=`${visible().length} of ${all().length} shown`;
+ $('sumTas').textContent=['Off','Sets of 33','After prayer'][S.tm]||'Off';
+ $('sumLook').textContent=`${S.sea[0].toUpperCase()+S.sea.slice(1)} · sound ${S.snd?'on':'off'}`;
+ const nowEv=ev.find(e=>e[1]),nextEv=ev.filter(e=>e[2]).sort((a,b)=>a[2].i-b[2].i)[0];
+ $('sumBk').textContent=S.bk?'Saved '+new Date(S.bk+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'Not saved yet';
+ $('sumSpec').textContent=nowEv?`${nowEv[0]} now`:new Date().getDay()===5?'Friday today':nextEv?`Next: ${nextEv[0]}`:'';
+ document.querySelectorAll('#hadj button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===(S.hadj||0)));
  $('snd').textContent=S.snd?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',S.snd);
  const vis=visible().map(d=>d.id);
  $('shows').innerHTML=all().map(d=>`<div class="row"><label><input type="checkbox" data-id="${esc(d.id)}" ${vis.includes(d.id)?'checked':''}><i style="background:${esc(d.dot)}"></i>${esc(nm(d))}</label>${d.custom?`<button class="sm" data-del="${esc(d.id)}">Remove</button>`:''}</div>`).join('');
  $('cfCol').innerHTML=COLS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Colour ${c}" aria-pressed="${c===cfCol}"></button>`).join('');
 }
-const setGoal=v=>{v=Math.round(+v);if(v>=1&&v<=100000){S.goal=v;save();render();syncSet()}};
-$('set').onclick=$('goalBtn').onclick=()=>{syncSet();open('sdlg',true)};
+const setGoal=v=>{v=Math.round(+v);if(v>=1&&v<=100000){S.goal=v;newDay();checkGoal();save();render();syncSet()}};
+const openSet=k=>{syncSet();document.querySelectorAll('#sdlg details').forEach((d,i)=>d.open=i===k);open('sdlg',true)};
+$('set').onclick=()=>openSet(-1);$('goalBtn').onclick=()=>openSet(0);
 $('gin').addEventListener('change',e=>setGoal(e.target.value));
 $('gpre').onclick=e=>{const b=e.target.closest('button');if(b)setGoal(b.dataset.g)};
 $('shows').addEventListener('change',e=>{const c=e.target.closest('input');if(!c)return;
@@ -390,15 +583,51 @@ $('cform').addEventListener('submit',e=>{e.preventDefault();
  refreshD();S.sel=id;if(S.tm===2){S.tm=1;S.tn=0}
  $('cfEn').value=$('cfAr').value=$('cfM').value='';save();render();syncSet();
  toast('Zikir added',`${en} · it grows a ${cfCol===COLS[7]?'white':'new'} wildflower`)});
-$('tmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.tm=+b.dataset.t;S.tn=0;S.sets=0;S.ap=0;if(S.tm===2)S.sel=0;save();render();syncSet()};
+$('tmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.apc=false;S.tm=+b.dataset.t;S.tn=0;S.sets=0;S.ap=0;if(S.tm===2)S.sel=0;save();render();syncSet()};
 $('seas').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.sea=b.dataset.s;dirty=true;save();syncSet()};
 $('snd').onclick=()=>{S.snd=!S.snd;save();syncSet()};
+$('hadj').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.hadj=+b.dataset.h;dirty=true;save();render();syncSet()};
+/* ---------- backup ---------- */
+let bkData=null;
+$('bkSave').onclick=async()=>{
+ const name=`zikir-meadow-backup-${today()}.json`;
+ const text=JSON.stringify({app:'zikir-meadow',v:1,saved:new Date().toISOString(),data:S});
+ const blob=new Blob([text],{type:'application/json'});
+ let done=false;
+ try{const file=new File([blob],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Zikir Meadow backup'});done=true}}
+ catch(e){if(e&&e.name==='AbortError')return}
+ if(!done){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+ S.bk=today();save();syncSet();toast('Backup saved',`${fmt(total())} zikir · ${S.f.length} flowers`)};
+$('bkLoad').onclick=()=>{$('bkFile').value='';$('bkFile').click()};
+$('bkFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;
+ let b=null;try{b=JSON.parse(await f.text())}catch(err){}
+ const d=b&&b.app==='zikir-meadow'&&b.data;
+ if(!d||typeof d.cc!=='object'||!d.cc||!Array.isArray(d.f)){toast('That file is not a backup','Choose a file made with Save a backup');return}
+ bkData=d;const tot=Object.values(d.cc).reduce((a,v)=>a+(+v||0),0);
+ const when=b.saved?new Date(b.saved).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'an earlier date';
+ $('bmsg').textContent=`This backup from ${when} has ${fmt(tot)} zikir and ${d.f.length} flowers. It will replace everything on this device now (${fmt(total())} zikir and ${S.f.length} flowers).`;
+ open('sdlg',false);open('bdlg',true)};
+$('byes').onclick=()=>{if(!bkData)return;try{localStorage.setItem(KEY,JSON.stringify(Object.assign(JSON.parse(DEF),bkData)));location.reload()}catch(e){toast('Could not restore','Please try again')}};
 $('rst').onclick=()=>{open('sdlg',false);open('rdlg',true)};
-$('ryes').onclick=()=>{S.cc={};S.f=[];S.td=0;S.streak=0;S.lg='';S.best=0;S.tn=0;S.sets=0;S.ap=0;save();dirty=true;render();open('rdlg',false);toast('A fresh meadow','Bismillah')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')['gdlg','sdlg','rdlg','ddlg'].forEach(i=>open(i,false))});
-['gdlg','sdlg','rdlg','ddlg'].forEach(i=>$(i).addEventListener('click',e=>{if(e.target.id===i)open(i,false)}));
+$('ryes').onclick=()=>{S.cc={};S.f=[];S.done=[];S.rm={};S.mf=[];S.dc={};S.gl=[];S.fc={};S.fr=[];view=null;autoV=false;navUI();S.td=0;S.streak=0;S.lg='';S.best=0;S.tn=0;S.sets=0;S.ap=0;save();dirty=true;render();open('rdlg',false);toast('A fresh meadow','Bismillah')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')['gdlg','sdlg','rdlg','ddlg','mdlg','bdlg'].forEach(i=>open(i,false))});
+['gdlg','sdlg','rdlg','ddlg','mdlg','bdlg'].forEach(i=>$(i).addEventListener('click',e=>{if(e.target.id===i)open(i,false)}));
 if(total()>0)$('hint').style.opacity=0;
-size();render();requestAnimationFrame(loop);
+size();render();navUI();requestAnimationFrame(loop);
+let shownDay=today();
+const wake=()=>{if(today()!==shownDay){shownDay=today();dirty=true;render();syncSet()}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});
+setInterval(wake,30000);
+setTimeout(()=>{const h=hijri();let g=null;
+ if(eidFitr())g=['eid','Eid Mubarak!','Taqabbalallahu minna wa minkum. Fireworks over your meadow today.'];
+ else if(eidAdha())g=['eid','Eid al-Adha Mubarak!','Taqabbalallahu minna wa minkum. Fireworks over your meadow today.'];
+ else if(hm(9,21,30))g=['qadr','The last ten nights','Seek Laylatul Qadr. Shooting stars cross your sky.'];
+ else if(hm(9,1,30))g=['ram','Ramadan Mubarak','Lanterns are up. Every 1,000 zikir grows a moonflower.'];
+ else if(hm(12,9,9))g=['dhul','The Day of Arafah','Every 1,000 zikir in these ten days grows a golden lily.'];
+ else if(hm(12,1,10))g=['dhul','The best ten days','Dhul Hijjah has begun. Every 1,000 zikir grows a golden lily.'];
+ else if(new Date().getDay()===5)g=['fri',"Jumu'ah Mubarak",'Every 1,000 Salawat today grows a Friday rose.'];
+ if(g&&S.seen[g[0]]!==today()){S.seen[g[0]]=today();save();toast(g[1],g[2])}},900);
 if(document.fonts)document.fonts.ready.then(fit);
 }
 </script>
